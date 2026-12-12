@@ -48,3 +48,5 @@ class MultispectralUavSwathObservation:
     dynamic_water_level_m: float
     perturbation_index: float
     environmental_load: float
+    quorum_valid: bool = True
+
