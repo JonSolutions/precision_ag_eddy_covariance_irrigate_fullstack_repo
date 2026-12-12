@@ -19,3 +19,9 @@ export interface VenturiInjectorManifoldPacket {
   readonly epochMs: number;
   readonly electrical_cond_ds_m: number;
   readonly nitrate_ppm_n: number;
+  readonly transpiration_l_tree_d: number;
+  readonly sar_sodium_adsorption: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
