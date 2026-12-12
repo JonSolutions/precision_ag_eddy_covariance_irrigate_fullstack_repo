@@ -16,3 +16,7 @@ import statistics
 import time
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+LOG = logging.getLogger("precision_ag.red_edge_ndre_")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
