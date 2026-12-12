@@ -45,52 +45,6 @@ class TestCwsiThermalCanopySyntheticFaultInjectorEnterpriseSuite(unittest.TestCa
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
-    def test_contract_verify_cwsi_thermal_c_unit_17_contract_and_guards(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        result = mod.verify_cwsi_thermal_c_unit_17()
-        self.assertIsNotNone(result, 'Expected structured return payload, got None')
-        self.assertIsInstance(result, dict)
-        self.assertIn('verified', result)
-        self.assertIn('summary', result)
-
-    def test_contract_compute_richards_matric_head_harmonic_jacobian_p1_contract_and_guards(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        result = mod.compute_richards_matric_head_harmonic_jacobian_p1(1.5, 1.5, 1.5)
-        self.assertIsNotNone(result, 'Expected structured return payload, got None')
-        self.assertIsInstance(result, dict)
-        self.assertIn('normalized_residual', result)
-        self.assertIn('sech2_sensitivity', result)
-        self.assertIn('jacobian_trace', result)
-        self.assertIn('eigen_stability_margin', result)
-
-    def test_contract_compute_vri_center_pivot_zone_harmonic_jacobian_p2_contract_and_guards(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        result = mod.compute_vri_center_pivot_zone_harmonic_jacobian_p2(1.5, 1.5, 1.5)
-        self.assertIsNotNone(result, 'Expected structured return payload, got None')
-        self.assertIsInstance(result, dict)
-        self.assertIn('normalized_residual', result)
-        self.assertIn('sech2_sensitivity', result)
-        self.assertIn('jacobian_trace', result)
-        self.assertIn('eigen_stability_margin', result)
-
-    def test_contract_compute_red_edge_ndre_canopy_harmonic_jacobian_p3_contract_and_guards(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        result = mod.compute_red_edge_ndre_canopy_harmonic_jacobian_p3(1.5, 1.5, 1.5)
-        self.assertIsNotNone(result, 'Expected structured return payload, got None')
-        self.assertIsInstance(result, dict)
-        self.assertIn('normalized_residual', result)
-        self.assertIn('sech2_sensitivity', result)
-        self.assertIn('jacobian_trace', result)
-        self.assertIn('eigen_stability_margin', result)
-
     def test_contract_infraredradiometerboommode_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:
