@@ -43,3 +43,4 @@ class MultispectralUavSwathObservation:
     station_id: str
     epoch_ms: int
     ndre_chlorophyll_idx: float
+    leaf_area_index_lai: float
