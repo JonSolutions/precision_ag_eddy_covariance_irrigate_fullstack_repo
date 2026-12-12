@@ -36,3 +36,29 @@ class RootZoneOsmoticBalanceMode(str, Enum):
     FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
     PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
 
+
+@dataclass(frozen=True)
+class RootZoneOsmoticBalanceObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    sar_sodium_adsorption: float
+    leaching_req_fraction: float
+    application_depth_mm: float
+    electrical_cond_ds_m: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.sar_sodium_adsorption):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.leaching_req_fraction):
+            issues.append("non_finite_primary_channels")
+        if not math.isfinite(self.application_depth_mm):
+            issues.append("non_finite_cpl")
+        if not math.isfinite(self.electrical_cond_ds_m):
+            issues.append("non_finite_coupled_channels")
