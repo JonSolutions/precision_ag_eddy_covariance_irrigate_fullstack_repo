@@ -47,3 +47,6 @@ class InfraredRadiometerBoomObservation:
     drainage_outflow_l_s: float
     spray_drift_loss_pct: float
     perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
