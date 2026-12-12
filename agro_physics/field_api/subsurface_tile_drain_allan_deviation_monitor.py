@@ -7,3 +7,4 @@ Formulation: ChristiansenUniformityCoeff (scale=9.2500e+01)
 
 from __future__ import annotations
 
+import hashlib
