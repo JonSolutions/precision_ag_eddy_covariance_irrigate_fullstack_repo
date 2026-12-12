@@ -5,3 +5,10 @@ Standard: FAO-56-ASABE-S626-ISO11783-2026
 Formulation: ChristiansenUniformityCoeff (scale=9.2500e+01)
 """
 
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
+import os
