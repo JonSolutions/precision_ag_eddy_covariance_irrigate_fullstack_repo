@@ -22,3 +22,7 @@ LOG = logging.getLogger("precision_ag.sap_flow_heat_")
 HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
 FORMULA_PRIMARY_SCALE: float = 6.45000000e+00
 FORMULA_SECONDARY_SCALE: float = 2.85000000e-01
+REF_SETPOINT_1: float = 245.000000
+REF_BAND_1: float = 4.200000
+REF_SETPOINT_2: float = 0.140000
+REF_BAND_2: float = 0.003000
