@@ -36,3 +36,8 @@ export interface ThermalTimeAccumulatorEval {
   readonly mahalanobisDistance: number;
   readonly helmholtzEnergy: number;
   readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: ThermalTimeAccumulatorOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
