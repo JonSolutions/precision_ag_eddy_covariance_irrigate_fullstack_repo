@@ -62,3 +62,10 @@ class MultispectralUavSwathObservation:
             issues.append("non_finite_cpl")
         if not math.isfinite(self.dynamic_water_level_m):
             issues.append("non_finite_coupled_channels")
+        if self.perturbation_index < 0.0 or self.perturbation_index > 1.0:
+            issues.append("perturbation_index_out_of_range")
+        if self.environmental_load <= 0.0:
+            issues.append("environmental_load_non_positive")
+        return (len(issues) == 0, issues)
+
+    def composite_drift_metric(self) -> float:
