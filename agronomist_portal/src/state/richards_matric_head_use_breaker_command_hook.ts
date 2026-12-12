@@ -41,3 +41,5 @@ export interface ThermalTimeAccumulatorEval {
   readonly interlockTripped: boolean;
 }
 
+export const NOMINAL_SETPOINT_A_17: number = 1.150000;
+export const NOMINAL_TOLERANCE_A_17: number = 0.015000;
