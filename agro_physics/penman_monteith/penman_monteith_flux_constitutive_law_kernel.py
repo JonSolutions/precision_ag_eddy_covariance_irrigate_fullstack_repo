@@ -1,0 +1,4 @@
+"""
+Author Team: Dryland Agro-Hydrology & Precision VRI Telemetry Cooperative
+Architecture: SPATIAL_HYDROLOGY_DAG // Solver Family: PENMAN_MONTEITH_VAN_GENUCHTEN
+Standard: FAO-56-ASABE-S626-ISO11783-2026
