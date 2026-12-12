@@ -27,3 +27,6 @@ REF_BAND_1: float = 0.050000
 REF_SETPOINT_2: float = 1.150000
 REF_BAND_2: float = 0.015000
 
+
+class MultispectralUavSwathMode(str, Enum):
+    STANDBY_IDLE = "STANDBY_IDLE"
