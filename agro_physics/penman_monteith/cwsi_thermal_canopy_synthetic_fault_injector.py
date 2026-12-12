@@ -24,3 +24,9 @@ FORMULA_PRIMARY_SCALE: float = 6.45000000e+00
 FORMULA_SECONDARY_SCALE: float = 2.85000000e-01
 REF_SETPOINT_1: float = 0.220000
 REF_BAND_1: float = 0.008000
+REF_SETPOINT_2: float = 4.200000
+REF_BAND_2: float = 0.090000
+
+
+class InfraredRadiometerBoomMode(str, Enum):
+    STANDBY_IDLE = "STANDBY_IDLE"
