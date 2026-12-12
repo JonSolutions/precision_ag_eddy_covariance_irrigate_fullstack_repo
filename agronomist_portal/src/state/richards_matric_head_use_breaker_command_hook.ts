@@ -1,0 +1,14 @@
+/**
+ * Domain: Eddy-Covariance Evapotranspiration Flux, Richards Soil Matric Solver & V
+ * Module: frontend/growing_degree_pheno_use_breaker_command_hook_17
+ * Standard: FAO-56-ASABE-S626-ISO11783-2026
+ * Governing Law: IdsoJacksonCWSIIndex (coeff=2.2000e-01)
+ */
+
+export type ThermalTimeAccumulatorOperationalRegime =
+  | "COLD_STANDBY"
+  | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
