@@ -12,3 +12,8 @@ export type ThermalTimeAccumulatorOperationalRegime =
   | "HIGH_GRADIENT_DAMPING"
   | "DEGRADED_FALLBACK"
   | "INTERLOCK_SCRAM_LATCHED";
+
+export interface ThermalTimeAccumulatorPacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
