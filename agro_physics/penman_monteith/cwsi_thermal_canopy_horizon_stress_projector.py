@@ -6,3 +6,7 @@ Formulation: FAO56PenmanMonteithETo (scale=6.4500e+00)
 """
 
 from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
