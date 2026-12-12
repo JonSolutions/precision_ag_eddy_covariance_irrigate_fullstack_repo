@@ -38,3 +38,9 @@ class InfraredRadiometerBoomMode(str, Enum):
 
 
 @dataclass(frozen=True)
+class InfraredRadiometerBoomObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    canopy_minus_air_c: float
+    crop_water_stress_cwsi: float
