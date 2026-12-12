@@ -38,3 +38,8 @@ class MultispectralUavSwathMode(str, Enum):
 
 
 @dataclass(frozen=True)
+class MultispectralUavSwathObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    ndre_chlorophyll_idx: float
