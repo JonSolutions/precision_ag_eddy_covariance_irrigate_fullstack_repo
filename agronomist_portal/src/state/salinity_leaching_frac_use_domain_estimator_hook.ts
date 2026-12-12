@@ -34,3 +34,18 @@ export interface VenturiInjectorManifoldEval {
   readonly innovationResidual: number;
   readonly kalmanGain: number;
   readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: VenturiInjectorManifoldOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_16: number = 1.850000;
+export const NOMINAL_TOLERANCE_A_16: number = 0.030000;
+export const NOMINAL_SETPOINT_B_16: number = 245.000000;
+export const PRIMARY_LAW_COEFF_16: number = 2.85000000e-01;
+export const SECONDARY_LAW_COEFF_16: number = 9.25000000e+01;
+
+export class VenturiInjectorManifoldDeterministicSimulatorM16S1 {
+  private readonly nodeId: string;
