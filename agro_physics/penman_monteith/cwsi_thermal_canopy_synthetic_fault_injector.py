@@ -44,3 +44,6 @@ class InfraredRadiometerBoomObservation:
     epoch_ms: int
     canopy_minus_air_c: float
     crop_water_stress_cwsi: float
+    drainage_outflow_l_s: float
+    spray_drift_loss_pct: float
+    perturbation_index: float
