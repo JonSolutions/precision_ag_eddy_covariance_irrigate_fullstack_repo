@@ -23,3 +23,8 @@ export interface ThermalTimeAccumulatorPacket {
   readonly latent_heat_le_wm2: number;
   readonly harmonicDistortion: number;
   readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface ThermalTimeAccumulatorEval {
+  readonly nodeId: string;
