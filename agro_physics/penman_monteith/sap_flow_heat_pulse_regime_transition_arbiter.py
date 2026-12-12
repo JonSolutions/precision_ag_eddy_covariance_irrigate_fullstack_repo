@@ -27,3 +27,7 @@ REF_BAND_1: float = 4.200000
 REF_SETPOINT_2: float = 0.140000
 REF_BAND_2: float = 0.003000
 
+
+class GranierTrunkThermistorMode(str, Enum):
+    STANDBY_IDLE = "STANDBY_IDLE"
+    CALIBRATION_HOLD = "CALIBRATION_HOLD"
