@@ -37,3 +37,7 @@ class MultispectralUavSwathMode(str, Enum):
     PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
 
 
+@dataclass(frozen=True)
+class MultispectralUavSwathObservation:
+    obs_id: str
+    station_id: str
