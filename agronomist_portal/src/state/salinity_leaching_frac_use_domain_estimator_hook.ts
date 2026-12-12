@@ -25,3 +25,12 @@ export interface VenturiInjectorManifoldPacket {
   readonly ambientStressFactor: number;
   readonly redundantChannelHealthy: boolean;
 }
+
+export interface VenturiInjectorManifoldEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
+  readonly innovationResidual: number;
+  readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
