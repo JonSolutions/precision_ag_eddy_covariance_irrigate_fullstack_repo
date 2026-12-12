@@ -17,3 +17,9 @@ export interface ThermalTimeAccumulatorPacket {
   readonly packetId: string;
   readonly facilityNodeId: string;
   readonly epochMs: number;
+  readonly cumulative_gdd_c: number;
+  readonly crop_coeff_kc_stage: number;
+  readonly dynamic_water_level_m: number;
+  readonly latent_heat_le_wm2: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
