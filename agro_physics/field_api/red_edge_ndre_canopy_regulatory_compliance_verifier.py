@@ -41,3 +41,10 @@ class MultispectralUavSwathMode(str, Enum):
 class MultispectralUavSwathObservation:
     obs_id: str
     station_id: str
+    epoch_ms: int
+    ndre_chlorophyll_idx: float
+    leaf_area_index_lai: float
+    cumulative_gdd_c: float
+    dynamic_water_level_m: float
+    perturbation_index: float
+    environmental_load: float
