@@ -50,3 +50,9 @@ class MultispectralUavSwathObservation:
     environmental_load: float
     quorum_valid: bool = True
 
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.ndre_chlorophyll_idx):
+            issues.append("non_finite_pri")
