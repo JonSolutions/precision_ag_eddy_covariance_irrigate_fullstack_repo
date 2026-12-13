@@ -159,3 +159,5 @@ class MultispectralUavSwathPrimarySolverU4:
         y_meas = float(obs.ndre_chlorophyll_idx)
         r_var = max(self.band_tol * (1.0 + obs.perturbation_index), 1e-6)
         innov = y_meas - f_x0
+        s_var = f_p0 + r_var
+        g0 = f_p0 / s_var
