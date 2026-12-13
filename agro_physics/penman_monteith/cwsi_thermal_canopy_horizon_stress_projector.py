@@ -92,3 +92,9 @@ class InfraredRadiometerBoomEstimatorContext:
         pos = [max(v, 1e-12) for v in self.variance_p]
         return float(max(pos) / min(pos))
 
+class InfraredRadiometerBoomPrimarySolverU5:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for InfraredRadiometerBoom (PrimarySolver).
+    Governing Equation: FAO56PenmanMonteithETo
+    """
+
