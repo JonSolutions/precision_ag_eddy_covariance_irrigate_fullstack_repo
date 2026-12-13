@@ -98,3 +98,8 @@ class InfraredRadiometerBoomPrimarySolverU5:
     Governing Equation: FAO56PenmanMonteithETo
     """
 
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 0.220000
