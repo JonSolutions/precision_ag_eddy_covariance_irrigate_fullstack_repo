@@ -82,3 +82,4 @@ class MultispectralUavSwathEstimatorContext:
     variance_p: List[float] = field(default_factory=lambda: [1.0, 1.0, 1.0, 0.05])
     residual_log: List[float] = field(default_factory=list)
     lyapunov_functional: float = 0.0
+    trip_streak: int = 0
