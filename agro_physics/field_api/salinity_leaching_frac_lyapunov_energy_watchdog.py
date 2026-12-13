@@ -139,3 +139,10 @@ class RootZoneOsmoticBalancePrimarySolverU12:
         ok, reasons = obs.verify_integrity()
         if not ok:
             self.ctx.trip_streak += 1
+            self.ctx.mode = RootZoneOsmoticBalanceMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
+        x0, x1, x2, x3 = self.ctx.vector_x
