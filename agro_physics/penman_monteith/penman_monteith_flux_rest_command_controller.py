@@ -4,3 +4,23 @@ Architecture: SPATIAL_HYDROLOGY_DAG // Solver Family: PENMAN_MONTEITH_VAN_GENUCH
 Standard: FAO-56-ASABE-S626-ISO11783-2026
 Formulation: FAO56PenmanMonteithETo (scale=6.4500e+00)
 """
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
+import os
+import statistics
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+LOG = logging.getLogger("precision_ag.penman_monteit")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
+FORMULA_PRIMARY_SCALE: float = 6.45000000e+00
+FORMULA_SECONDARY_SCALE: float = 2.85000000e-01
+REF_SETPOINT_1: float = 6.450000
+REF_BAND_1: float = 0.120000
