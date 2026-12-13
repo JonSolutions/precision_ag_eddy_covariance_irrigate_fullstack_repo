@@ -146,3 +146,4 @@ class RootZoneOsmoticBalancePrimarySolverU12:
                 "mode": self.ctx.mode.value,
             }
         x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
