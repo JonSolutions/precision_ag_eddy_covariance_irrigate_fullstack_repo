@@ -203,3 +203,5 @@ class MultispectralUavSwathPrimarySolverU4:
             self.ctx.trip_streak += 1
             if self.ctx.trip_streak >= 3:
                 self.ctx.mode = MultispectralUavSwathMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = MultispectralUavSwathMode.TRANSIENT_SUPPRESSION
