@@ -80,3 +80,15 @@ class InfraredRadiometerBoomEstimatorContext:
     epoch_ms: int
     vector_x: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 1.0])
     variance_p: List[float] = field(default_factory=lambda: [1.0, 1.0, 1.0, 0.05])
+    residual_log: List[float] = field(default_factory=list)
+    lyapunov_functional: float = 0.0
+    trip_streak: int = 0
+    mode: InfraredRadiometerBoomMode = InfraredRadiometerBoomMode.STANDBY_IDLE
+
+    def trace_uncertainty(self) -> float:
+        return float(sum(max(v, 1e-12) for v in self.variance_p))
+
+    def anisotropy_ratio(self) -> float:
+        pos = [max(v, 1e-12) for v in self.variance_p]
+        return float(max(pos) / min(pos))
+
