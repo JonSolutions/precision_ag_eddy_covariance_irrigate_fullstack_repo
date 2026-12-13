@@ -90,3 +90,14 @@ class MultispectralUavSwathEstimatorContext:
 
     def anisotropy_ratio(self) -> float:
         pos = [max(v, 1e-12) for v in self.variance_p]
+        return float(max(pos) / min(pos))
+
+class MultispectralUavSwathPrimarySolverU4:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for MultispectralUavSwath (PrimarySolver).
+    Governing Equation: ChristiansenUniformityCoeff
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
