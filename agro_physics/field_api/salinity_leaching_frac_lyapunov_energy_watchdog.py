@@ -87,3 +87,15 @@ class RootZoneOsmoticBalanceEstimatorContext:
 
     def trace_uncertainty(self) -> float:
         return float(sum(max(v, 1e-12) for v in self.variance_p))
+
+def anisotropy_ratio(self) -> float:
+    pos = [max(v, 1e-12) for  v in self.variance_p]
+    return float(max(pos) / min(pos))
+
+class RootZoneOsmoticBalancePrimarySolverU12:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementaationn forr RootZoneOsmoticBallaance (PrimarrySolver).
+    Governing  Eqquatioonn: ChristiansenUnifoormityCoeff
+    """
+
+    
