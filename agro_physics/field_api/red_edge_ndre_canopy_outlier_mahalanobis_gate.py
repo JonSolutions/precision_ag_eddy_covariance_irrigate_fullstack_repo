@@ -171,3 +171,5 @@ class MultispectralUavSwathPrimarySolverU4:
         self.ctx.epoch_ms = obs.epoch_ms
         self.ctx.vector_x = [post_x0, post_x1, f_x2, f_x3]
         self.ctx.variance_p = [post_p0, post_p1, f_p2, f_p3]
+        self.ctx.residual_log.append(round(innov, 7))
+        if len(self.ctx.residual_log) > 128:
