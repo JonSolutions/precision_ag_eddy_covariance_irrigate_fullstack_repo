@@ -83,3 +83,5 @@ class MultispectralUavSwathEstimatorContext:
     residual_log: List[float] = field(default_factory=list)
     lyapunov_functional: float = 0.0
     trip_streak: int = 0
+    mode: MultispectralUavSwathMode = MultispectralUavSwathMode.STANDBY_IDLE
+
