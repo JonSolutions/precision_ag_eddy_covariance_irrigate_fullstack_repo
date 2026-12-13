@@ -47,3 +47,16 @@ class InfraredRadiometerBoomObservation:
     drainage_outflow_l_s: float
     spray_drift_loss_pct: float
     perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.canopy_minus_air_c):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.crop_water_stress_cwsi):
+            issues.append("non_finite_primary_channels")
+        if not math.isfinite(self.drainage_outflow_l_s):
+            issues.append("non_finite_cpl")
