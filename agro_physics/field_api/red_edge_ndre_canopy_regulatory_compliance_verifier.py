@@ -94,3 +94,19 @@ class MultispectralUavSwathEstimatorContext:
 
 class MultispectralUavSwathPrimarySolverU16:
     """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for MultispectralUavSwath (PrimarySolver).
+    Governing Equation: ChristiansenUniformityCoeff
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 3.850000
+        self.band_tol: float = 0.050000
+        self.ctx = MultispectralUavSwathEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[3.850000, 0.0, 0.462000, 1.0],
+            variance_p=[0.050000, 0.025000, 0.040000, 0.02],
+        )
+        self._series_buf: List[float] = []
