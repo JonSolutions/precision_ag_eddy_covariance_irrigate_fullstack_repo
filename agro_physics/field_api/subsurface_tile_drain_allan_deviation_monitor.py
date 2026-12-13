@@ -43,3 +43,7 @@ class WeirNitrateFluxMeterObservation:
     station_id: str
     epoch_ms: int
     drainage_outflow_l_s: float
+    leached_no3_kg_ha: float
+    spray_drift_loss_pct: float
+    matric_suction_kpa: float
+    perturbation_index: float
