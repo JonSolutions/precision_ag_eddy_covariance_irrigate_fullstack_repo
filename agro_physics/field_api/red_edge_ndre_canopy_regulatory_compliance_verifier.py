@@ -75,3 +75,7 @@ class MultispectralUavSwathObservation:
         return round(blend * (1.0 + 0.22 * self.perturbation_index), 8)
 
 
+@dataclass
+class MultispectralUavSwathEstimatorContext:
+    epoch_ms: int
+    vector_x: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 1.0])
