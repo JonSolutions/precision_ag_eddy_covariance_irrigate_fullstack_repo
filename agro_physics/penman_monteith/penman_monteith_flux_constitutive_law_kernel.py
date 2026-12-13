@@ -19,3 +19,4 @@ from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 LOG = logging.getLogger("precision_ag.penman_monteit")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
