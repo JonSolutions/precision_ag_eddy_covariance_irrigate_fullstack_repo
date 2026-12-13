@@ -26,3 +26,24 @@ REF_SETPOINT_1: float = 0.220000
 REF_BAND_1: float = 0.008000
 REF_SETPOINT_2: float = 4.200000
 REF_BAND_2: float = 0.090000
+
+
+class InfraredRadiometerBoomMode(str, Enum):
+    STANDBY_IDLE = "STANDBY_IDLE"
+    CALIBRATION_HOLD = "CALIBRATION_HOLD"
+    OPTIMAL_TRACKING = "OPTIMAL_TRACKING"
+    TRANSIENT_SUPPRESSION = "TRANSIENT_SUPPRESSION"
+    FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
+    PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
+
+
+@dataclass(frozen=True)
+class InfraredRadiometerBoomObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    canopy_minus_air_c: float
+    crop_water_stress_cwsi: float
+    drainage_outflow_l_s: float
+    spray_drift_loss_pct: float
+    perturbation_index: float
