@@ -468,3 +468,8 @@ class ThermalTimeAccumulatorCoupledEstimatorU4:
         for step_i in range(1, h_steps + 1):
             ang = step_i * 0.36 + 6
             osc = math.sin(ang) * self.band_tol * 1.35 + 0.3 * math.cos(ang * 2.1) * self.band_tol
+            pred_v = x_cur + osc
+            dev = abs(pred_v - self.target_ref)
+            max_dev = max(max_dev, dev)
+            if dev > self.band_tol * 2.4:
+                excursions += 1
