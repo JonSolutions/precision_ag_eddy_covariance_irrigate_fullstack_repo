@@ -110,3 +110,6 @@ class InfraredRadiometerBoomPrimarySolverU5:
             variance_p=[0.008000, 0.004000, 0.006400, 0.02],
         )
         self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
