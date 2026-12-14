@@ -47,3 +47,6 @@ class WeirNitrateFluxMeterObservation:
     spray_drift_loss_pct: float
     matric_suction_kpa: float
     perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
