@@ -205,3 +205,5 @@ class RootZoneOsmoticBalancePrimarySolverU12:
                 self.ctx.mode = RootZoneOsmoticBalanceMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = RootZoneOsmoticBalanceMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
