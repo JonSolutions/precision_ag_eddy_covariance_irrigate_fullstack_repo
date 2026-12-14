@@ -396,3 +396,10 @@ class ThermalTimeAccumulatorCoupledEstimatorU4:
             "seq": self._step_seq,
         }
 
+    def _update_operating_mode(self, z_score: float, quorum_ok: bool) -> None:
+        if not quorum_ok or z_score > 5.8:
+            self.ctx.trip_streak += 1
+            if self.ctx.trip_streak >= 3:
+                self.ctx.mode = MultispectralUavSwathMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = MultispectralUavSwathMode.TRANSIENT_SUPPRESSION
