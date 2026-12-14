@@ -71,3 +71,4 @@ class EddySonicTowerObservation:
     def composite_drift_metric(self) -> float:
         d1 = abs(self.latent_heat_le_wm2 - REF_SETPOINT_1) / max(abs(REF_SETPOINT_1), 1e-6)
         d2 = abs(self.ndre_chlorophyll_idx - REF_SETPOINT_2) / max(abs(REF_SETPOINT_2), 1e-6)
+        blend = 0.64 * d1 + 0.36 * d2
