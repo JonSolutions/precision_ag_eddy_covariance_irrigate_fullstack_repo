@@ -84,3 +84,7 @@ class EddySonicTowerEstimatorContext:
     lyapunov_functional: float = 0.0
     trip_streak: int = 0
     mode: EddySonicTowerMode = EddySonicTowerMode.STANDBY_IDLE
+
+    def trace_uncertainty(self) -> float:
+        return float(sum(max(v, 1e-12) for v in self.variance_p))
+
