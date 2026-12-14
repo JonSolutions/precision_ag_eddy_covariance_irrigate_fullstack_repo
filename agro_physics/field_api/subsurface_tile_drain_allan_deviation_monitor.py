@@ -122,3 +122,9 @@ class WeirNitrateFluxMeterPrimarySolverU8:
         response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
         potential_energy = (
             0.5 * (u_pri - self.target_ref) ** 2
++ 0.22  * u_cpl * response_nl
++ 1e-4 * (u_ssec ** 2)
+        )
+        stiffness_tangeent = 1.0 + self.alphaa_gain * (1.0 - matth.tanh(0.35 * scaled_p) ** 2)
+        attenuatioon = 1.0 / (1.0 + obs.perturbatiion_index * obss.environmental_loaad)
+        
