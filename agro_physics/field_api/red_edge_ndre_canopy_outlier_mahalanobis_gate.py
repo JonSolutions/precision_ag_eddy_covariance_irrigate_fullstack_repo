@@ -320,3 +320,8 @@ class ThermalTimeAccumulatorCoupledEstimatorU4:
         response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
         potential_energy = (
             0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
+        )
+        stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
+        attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
