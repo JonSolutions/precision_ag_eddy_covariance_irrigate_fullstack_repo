@@ -511,3 +511,12 @@ class SubmersibleTurbineWellBoundaryGuardU4:
 
     def evaluate_constitutive_model(self, obs: MultispectralUavSwathObservation) -> Dict[str, float]:
         u_pri = float(obs.ndre_chlorophyll_idx)
+        u_sec = float(obs.leaf_area_index_lai)
+        u_cpl = float(obs.cumulative_gdd_c)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
