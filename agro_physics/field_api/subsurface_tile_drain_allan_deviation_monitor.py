@@ -66,3 +66,5 @@ class WeirNitrateFluxMeterObservation:
             issues.append("perturbation_index_out_of_range")
         if self.environmental_load <= 0.0:
             issues.append("environmental_load_non_positive")
+        return (len(issues) == 0, issues)
+
