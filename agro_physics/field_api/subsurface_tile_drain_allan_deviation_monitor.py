@@ -58,3 +58,7 @@ class WeirNitrateFluxMeterObservation:
             issues.append("non_finite_pri")
         if not math.isfinite(self.leached_no3_kg_ha):
             issues.append("non_finite_primary_channels")
+        if not math.isfinite(self.spray_drift_loss_pct):
+            issues.append("non_finite_cpl")
+        if not math.isfinite(self.matric_suction_kpa):
+            issues.append("non_finite_coupled_channels")
