@@ -509,3 +509,5 @@ class SubmersibleTurbineWellBoundaryGuardU4:
         self._zscore_buf: List[float] = []
         self._step_seq: int = 0
 
+    def evaluate_constitutive_model(self, obs: MultispectralUavSwathObservation) -> Dict[str, float]:
+        u_pri = float(obs.ndre_chlorophyll_idx)
