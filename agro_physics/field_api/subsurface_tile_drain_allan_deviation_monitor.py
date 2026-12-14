@@ -87,3 +87,12 @@ class WeirNitrateFluxMeterEstimatorContext:
 
     def trace_uncertainty(self) -> float:
         return float(sum(max(v, 1e-12) for v in self.variance_p))
+
+    def anisotropy_ratio(self) -> float:
+        pos = [max(v, 1e-12) for v in self.variance_p]
+        return float(max(pos) / min(pos))
+
+class WeirNitrateFluxMeterPrimarySolverU8:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for WeirNitrateFluxMeter (PrimarySolver).
+    Governing Equation: ChristiansenUniformityCoeff
