@@ -68,3 +68,5 @@ class WeirNitrateFluxMeterObservation:
             issues.append("environmental_load_non_positive")
         return (len(issues) == 0, issues)
 
+    def composite_drift_metric(self) -> float:
+        d1 = abs(self.drainage_outflow_l_s - REF_SETPOINT_1) / max(abs(REF_SETPOINT_1), 1e-6)
