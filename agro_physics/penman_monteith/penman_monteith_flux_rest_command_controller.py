@@ -103,3 +103,17 @@ class EddySonicTowerPrimarySolverU13:
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
         self.target_ref: float = 6.450000
+        self.band_tol: float = 0.120000
+        self.ctx = EddySonicTowerEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[6.450000, 0.0, 0.774000, 1.0],
+            variance_p=[0.120000, 0.060000, 0.096000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: EddySonicTowerObservation) -> Dict[str, float]:
+        u_pri = float(obs.latent_heat_le_wm2)
+        u_sec = float(obs.reference_eto_mm_day)
+        u_cpl = float(obs.ndre_chlorophyll_idx)
