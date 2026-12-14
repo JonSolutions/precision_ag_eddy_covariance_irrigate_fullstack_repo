@@ -117,3 +117,7 @@ class EddySonicTowerPrimarySolverU13:
         u_pri = float(obs.latent_heat_le_wm2)
         u_sec = float(obs.reference_eto_mm_day)
         u_cpl = float(obs.ndre_chlorophyll_idx)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
