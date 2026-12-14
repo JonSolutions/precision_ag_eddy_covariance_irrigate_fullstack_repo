@@ -137,3 +137,5 @@ class InfraredRadiometerBoomPrimarySolverU5:
 
     def assimilate_observation(self, obs: InfraredRadiometerBoomObservation) -> Dict[str, Any]:
         ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
