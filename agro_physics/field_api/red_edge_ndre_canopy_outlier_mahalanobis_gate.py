@@ -424,3 +424,4 @@ class ThermalTimeAccumulatorCoupledEstimatorU4:
         deltas = [
             self._series_buf[i] - self._series_buf[i - 1]
             for i in range(1, len(self._series_buf))
+        ]
