@@ -109,3 +109,13 @@ class WeirNitrateFluxMeterPrimarySolverU8:
             vector_x=[4.200000, 0.0, 0.504000, 1.0],
             variance_p=[0.090000, 0.045000, 0.072000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: WeirNitrateFluxMeterObservation) -> Dict[str, float]:
+        u_pri = float(obs.drainage_outflow_l_s)
+        u_sec = float(obs.leached_no3_kg_ha)
+        u_cpl = float(obs.spray_drift_loss_pct)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
