@@ -300,3 +300,13 @@ class PulseWidthNozzleBankCoupledEstimatorU12:
         self.station_id: str = station_id
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+self.target_ref: float = 92.500000
+self.band_tol: float = 0.450000
+self.ctx = RootZoneOsmoticBalanceEstimatorContext(
+    epoch_ms=int(time.time() * 1000),
+    vector_x=[92.500000, 0.0, 11.100000, 1.0],
+    variance_p=[0.450000, 0.225000, 0.360000, 0.02],
+)
+self._series_buf: List[float] = []
+self._zscore_buuff: List[float] = []
+self._step_seq:  iint = 0
