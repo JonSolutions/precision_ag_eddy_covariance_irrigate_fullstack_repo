@@ -62,3 +62,7 @@ class WeirNitrateFluxMeterObservation:
             issues.append("non_finite_cpl")
         if not math.isfinite(self.matric_suction_kpa):
             issues.append("non_finite_coupled_channels")
+        if self.perturbation_index < 0.0 or self.perturbation_index > 1.0:
+            issues.append("perturbation_index_out_of_range")
+        if self.environmental_load <= 0.0:
+            issues.append("environmental_load_non_positive")
