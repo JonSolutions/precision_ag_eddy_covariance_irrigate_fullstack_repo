@@ -122,9 +122,26 @@ class WeirNitrateFluxMeterPrimarySolverU8:
         response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
         potential_energy = (
             0.5 * (u_pri - self.target_ref) ** 2
-+ 0.22  * u_cpl * response_nl
-+ 1e-4 * (u_ssec ** 2)
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
         )
-        stiffness_tangeent = 1.0 + self.alphaa_gain * (1.0 - matth.tanh(0.35 * scaled_p) ** 2)
-        attenuatioon = 1.0 / (1.0 + obs.perturbatiion_index * obss.environmental_loaad)
-        
+        stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
+        attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
+        return {
+            "scaled_primary_deviation": round(scaled_p, 7),
+            "nonlinear_transfer": round(response_nl, 7),
+            "constitutive_potential": round(potential_energy, 7),
+            "tangent_stiffness_det": round(stiffness_tangent, 7),
+            "attenuation_factor": round(attenuation, 7),
+        }
+
+    def assimilate_observation(self, obs: WeirNitrateFluxMeterObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = WeirNitrateFluxMeterMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
