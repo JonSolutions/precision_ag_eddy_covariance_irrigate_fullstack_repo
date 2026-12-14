@@ -174,3 +174,4 @@ class InfraredRadiometerBoomPrimarySolverU5:
         self.ctx.residual_log.append(round(innov, 7))
         if len(self.ctx.residual_log) > 128:
             self.ctx.residual_log.pop(0)
+        self._series_buf.append(y_meas)
