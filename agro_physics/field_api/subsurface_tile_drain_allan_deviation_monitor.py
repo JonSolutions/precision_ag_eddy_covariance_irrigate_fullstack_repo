@@ -50,3 +50,5 @@ class WeirNitrateFluxMeterObservation:
     environmental_load: float
     quorum_valid: bool = True
 
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
