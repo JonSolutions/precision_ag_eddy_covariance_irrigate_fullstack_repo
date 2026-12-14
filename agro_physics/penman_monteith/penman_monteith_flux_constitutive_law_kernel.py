@@ -36,3 +36,16 @@ class EddySonicTowerMode(str, Enum):
     FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
     PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
 
+
+@dataclass(frozen=True)
+class EddySonicTowerObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    latent_heat_le_wm2: float
+    reference_eto_mm_day: float
+    ndre_chlorophyll_idx: float
+    cumulative_gdd_c: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
