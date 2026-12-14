@@ -272,3 +272,14 @@ class MultispectralUavSwathPrimarySolverU4:
             osc = math.sin(ang) * self.band_tol * 1.35 + 0.3 * math.cos(ang * 2.1) * self.band_tol
             pred_v = x_cur + osc
             dev = abs(pred_v - self.target_ref)
+            max_dev = max(max_dev, dev)
+            if dev > self.band_tol * 2.4:
+                excursions += 1
+            points.append({
+                "step": float(step_i),
+                "projected": round(pred_v, 5),
+                "deviation": round(dev, 5),
+            })
+        reliability = max(0.0, 1.0 - excursions / float(h_steps))
+        return {
+            "station_id": self.station_id,
