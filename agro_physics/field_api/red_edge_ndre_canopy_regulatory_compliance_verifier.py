@@ -212,3 +212,4 @@ class MultispectralUavSwathPrimarySolverU16:
         else:
             self.ctx.trip_streak = 0
             self.ctx.mode = MultispectralUavSwathMode.OPTIMAL_TRACKING
+
