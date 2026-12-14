@@ -84,3 +84,22 @@ class EddySonicTowerEstimatorContext:
     lyapunov_functional: float = 0.0
     trip_streak: int = 0
     mode: EddySonicTowerMode = EddySonicTowerMode.STANDBY_IDLE
+
+    def trace_uncertainty(self) -> float:
+        return float(sum(max(v, 1e-12) for v in self.variance_p))
+
+    def anisotropy_ratio(self) -> float:
+        pos = [max(v, 1e-12) for v in self.variance_p]
+        return float(max(pos) / min(pos))
+
+class EddySonicTowerPrimarySolverU13:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for EddySonicTower (PrimarySolver).
+    Governing Equation: FAO56PenmanMonteithETo
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 6.450000
