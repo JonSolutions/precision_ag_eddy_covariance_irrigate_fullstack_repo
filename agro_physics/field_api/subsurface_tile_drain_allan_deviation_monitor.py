@@ -52,3 +52,9 @@ class WeirNitrateFluxMeterObservation:
 
     def verify_integrity(self) -> Tuple[bool, List[str]]:
         issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.drainage_outflow_l_s):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.leached_no3_kg_ha):
+            issues.append("non_finite_primary_channels")
