@@ -403,3 +403,5 @@ class ThermalTimeAccumulatorCoupledEstimatorU4:
                 self.ctx.mode = MultispectralUavSwathMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = MultispectralUavSwathMode.TRANSIENT_SUPPRESSION
+elif z_score > 2.9:
+prev_s = self.ctx.trip_streak
