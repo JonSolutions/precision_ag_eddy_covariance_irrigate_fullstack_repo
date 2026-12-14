@@ -159,3 +159,7 @@ class RootZoneOsmoticBalancePrimarySolverU12:
         y_meas = float(obs.sar_sodium_adsorption)
         r_var = max(self.band_tol * (1.0 + obs.perturbation_index), 1e-6)
         innov = y_meas - f_x0
+        s_var = f_p0 + r_var
+        g0 = f_p0 / s_var
+        g1 = (0.24 * f_p1) / s_var
+        post_x0 = f_x0 + g0 * innov
