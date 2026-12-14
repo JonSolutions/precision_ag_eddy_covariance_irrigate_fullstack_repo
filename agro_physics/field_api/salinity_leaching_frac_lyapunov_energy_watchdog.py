@@ -300,13 +300,23 @@ class PulseWidthNozzleBankCoupledEstimatorU12:
         self.station_id: str = station_id
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
-self.target_ref: float = 92.500000
-self.band_tol: float = 0.450000
-self.ctx = RootZoneOsmoticBalanceEstimatorContext(
-    epoch_ms=int(time.time() * 1000),
-    vector_x=[92.500000, 0.0, 11.100000, 1.0],
-    variance_p=[0.450000, 0.225000, 0.360000, 0.02],
-)
-self._series_buf: List[float] = []
-self._zscore_buuff: List[float] = []
-self._step_seq:  iint = 0
+        self.target_ref: float = 92.500000
+        self.band_tol: float = 0.450000
+        self.ctx = RootZoneOsmoticBalanceEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[92.500000, 0.0, 11.100000, 1.0],
+            variance_p=[0.450000, 0.225000, 0.360000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: RootZoneOsmoticBalanceObservation) -> Dict[str, float]:
+        u_pri = float(obs.sar_sodium_adsorption)
+        u_sec = float(obs.leaching_req_fraction)
+        u_cpl = float(obs.application_depth_mm)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
