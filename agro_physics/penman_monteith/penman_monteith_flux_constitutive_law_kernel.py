@@ -90,3 +90,4 @@ class EddySonicTowerEstimatorContext:
 
     def anisotropy_ratio(self) -> float:
         pos = [max(v, 1e-12) for v in self.variance_p]
+        return float(max(pos) / min(pos))
