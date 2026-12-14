@@ -107,3 +107,6 @@ class InfraredRadiometerBoomPrimarySolverU5:
         self.ctx = InfraredRadiometerBoomEstimatorContext(
             epoch_ms=int(time.time() * 1000),
             vector_x=[0.220000, 0.0, 0.026400, 1.0],
+            variance_p=[0.008000, 0.004000, 0.006400, 0.02],
+        )
+        self._series_buf: List[float] = []
