@@ -685,3 +685,10 @@ class SubmersibleTurbineWellBoundaryGuardU4:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
+class MultispectralUavSwathCoordinatorServiceU4:
+    """
+    Coordinates MultispectralUavSwath under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
