@@ -260,3 +260,4 @@ class InfraredRadiometerBoomPrimarySolverU17:
             "mode": self.ctx.mode.value,
             "hmac_sig": sig,
         }
+
