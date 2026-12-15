@@ -261,3 +261,4 @@ class InfraredRadiometerBoomPrimarySolverU17:
             "hmac_sig": sig,
         }
 
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
