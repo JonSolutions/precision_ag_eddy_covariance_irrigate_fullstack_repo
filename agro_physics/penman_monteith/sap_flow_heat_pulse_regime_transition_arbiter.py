@@ -161,3 +161,6 @@ class GranierTrunkThermistorPrimarySolverU9:
         innov = y_meas - f_x0
         s_var = f_p0 + r_var
         g0 = f_p0 / s_var
+        g1 = (0.24 * f_p1) / s_var
+        post_x0 = f_x0 + g0 * innov
+        post_x1 = f_x1 + g1 * innov
