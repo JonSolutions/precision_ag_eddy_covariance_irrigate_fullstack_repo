@@ -405,3 +405,4 @@ class PulseWidthNozzleBankCoupledEstimatorU12:
                 self.ctx.mode = RootZoneOsmoticBalanceMode.TRANSIENT_SUPPRESSION
         elif z_score > 2.9:
             prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
