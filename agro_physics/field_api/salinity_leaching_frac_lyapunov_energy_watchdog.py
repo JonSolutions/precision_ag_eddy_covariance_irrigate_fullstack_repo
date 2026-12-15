@@ -423,3 +423,4 @@ class PulseWidthNozzleBankCoupledEstimatorU12:
         sd = statistics.pstdev(self._series_buf)
         deltas = [
             self._series_buf[i] - self._series_buf[i - 1]
+            for i in range(1, len(self._series_buf))
