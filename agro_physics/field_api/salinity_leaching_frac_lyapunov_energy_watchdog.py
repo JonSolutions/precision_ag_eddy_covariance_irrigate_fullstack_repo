@@ -424,3 +424,5 @@ class PulseWidthNozzleBankCoupledEstimatorU12:
         deltas = [
             self._series_buf[i] - self._series_buf[i - 1]
             for i in range(1, len(self._series_buf))
+        ]
+        allan = math.sqrt(sum(d * d for d in deltas) / max(2.0 * len(deltas), 1.0))
