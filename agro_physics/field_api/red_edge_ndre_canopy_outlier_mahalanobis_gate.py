@@ -696,3 +696,8 @@ class MultispectralUavSwathCoordinatorServiceU4:
         self.unit_primary = MultispectralUavSwathPrimarySolverU4(f"{cluster_code}-PRI")
         self.unit_coupled = (
             ThermalTimeAccumulatorCoupledEstimatorU4(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            SubmersibleTurbineWellBoundaryGuardU4(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
