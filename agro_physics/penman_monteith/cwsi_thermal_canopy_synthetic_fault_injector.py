@@ -209,3 +209,5 @@ class InfraredRadiometerBoomPrimarySolverU17:
             prev_s = self.ctx.trip_streak
             self.ctx.trip_streak = max(0, prev_s - 1)
             self.ctx.mode = InfraredRadiometerBoomMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
