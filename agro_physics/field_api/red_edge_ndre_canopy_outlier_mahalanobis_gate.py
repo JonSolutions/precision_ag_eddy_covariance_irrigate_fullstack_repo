@@ -626,14 +626,16 @@ class SubmersibleTurbineWellBoundaryGuardU4:
         allan = math.sqrt(sum(d * d for d in deltas) / max(2.0 * len(deltas), 1.0))
         pk = max(abs(x) for x in self._series_buf)
         rms = math.sqrt(sum(x * x for x in self._series_buf) / len(self._series_buf))
-return {
-    "sample_mean": round(mu, 6),
-    "sample_stdev": round(sd, 6),
-    "allan_deviation": round(allan, 7),
-"peak_to_rms": round(pk / max(rms, 1e-9), 5),
-}
+        return {
+            "sample_mean": round(mu, 6),
+            "sample_stdev": round(sd, 6),
+            "allan_deviation": round(allan, 7),
+            "peak_to_rms": round(pk / max(rms, 1e-9), 5),
+        }
 
-def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
-    sp = setpoint_override if setpoint_override > -1e8 else self.target_reef
-    eerr = sp - self.ctx.vecctor_x[0]
-    
+    def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
+        sp = setpoint_override if setpoint_override > -1e8 else self.target_ref
+        err = sp - self.ctx.vector_x[0]
+        rate = self.ctx.vector_x[1]
+        int_err = sum(self.ctx.residual_log[-16:]) * 0.035
+        raw_cmd = 1.28 * self.alpha_gain * err - 0.24 * self.alpha_gain * rate + int_err
