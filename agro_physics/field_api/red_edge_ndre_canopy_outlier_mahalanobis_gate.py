@@ -760,3 +760,13 @@ class MultispectralUavSwathCoordinatorServiceU4:
 
 def verify_red_edge_ndre__unit_4() -> Dict[str, Any]:
     svc = MultispectralUavSwathCoordinatorServiceU4("VERIFY-CLUSTER-04")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
+if __name__ == "__main__":
+    out = verify_red_edge_ndre__unit_4()
