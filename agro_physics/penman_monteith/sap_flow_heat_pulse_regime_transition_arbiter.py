@@ -184,3 +184,4 @@ class GranierTrunkThermistorPrimarySolverU9:
             0.90 * self.ctx.lyapunov_functional + 0.10 * z_sq, 8
         )
         self._update_operating_mode(z_score, obs.quorum_valid)
+        self._step_seq += 1
