@@ -758,3 +758,5 @@ class MultispectralUavSwathCoordinatorServiceU4:
         return items
 
 
+def verify_red_edge_ndre__unit_4() -> Dict[str, Any]:
+    svc = MultispectralUavSwathCoordinatorServiceU4("VERIFY-CLUSTER-04")
