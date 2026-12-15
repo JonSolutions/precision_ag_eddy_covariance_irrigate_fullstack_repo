@@ -197,3 +197,4 @@ class InfraredRadiometerBoomPrimarySolverU5:
             "mode": self.ctx.mode.value,
             "seq": self._step_seq,
         }
+
