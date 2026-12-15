@@ -459,3 +459,5 @@ class PulseWidthNozzleBankCoupledEstimatorU12:
             "hmac_sig": sig,
         }
 
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
