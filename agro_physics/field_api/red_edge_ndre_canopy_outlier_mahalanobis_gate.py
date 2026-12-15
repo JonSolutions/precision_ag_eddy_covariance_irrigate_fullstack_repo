@@ -770,3 +770,9 @@ def verify_red_edge_ndre__unit_4() -> Dict[str, Any]:
 
 if __name__ == "__main__":
     out = verify_red_edge_ndre__unit_4()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
