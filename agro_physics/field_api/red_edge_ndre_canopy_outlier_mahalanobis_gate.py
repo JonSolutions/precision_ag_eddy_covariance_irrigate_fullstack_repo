@@ -652,3 +652,10 @@ class SubmersibleTurbineWellBoundaryGuardU4:
             "setpoint": round(sp, 5),
             "error": round(err, 6),
             "actuation": round(cmd, 6),
+            "clamped": abs(raw_cmd) > cap,
+            "mode": self.ctx.mode.value,
+            "hmac_sig": sig,
+        }
+
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
