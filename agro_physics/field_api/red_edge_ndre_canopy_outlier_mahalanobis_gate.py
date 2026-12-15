@@ -726,3 +726,35 @@ class MultispectralUavSwathCoordinatorServiceU4:
             self.history_log.append(rec)
         if len(self.history_log) > 200:
             self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
+        for i in range(max(1, min(n, 48))):
+            w = math.sin(i * 0.42)
+            obs = MultispectralUavSwathObservation(
+                obs_id=f"PRECIS-OBS-{i:04d}",
+                station_id=self.cluster_code,
+                epoch_ms=t0 + i * 20,
+                ndre_chlorophyll_idx=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
+                leaf_area_index_lai=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
+                cumulative_gdd_c=round(
+                    REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                dynamic_water_level_m=round(48.500000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
+            items.append(obs)
+        return items
+
+
