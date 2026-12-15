@@ -307,3 +307,11 @@ class ThermalTimeAccumulatorCoupledEstimatorU16:
             vector_x=[1.150000, 0.0, 0.138000, 1.0],
             variance_p=[0.015000, 0.007500, 0.012000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: MultispectralUavSwathObservation) -> Dict[str, float]:
+        u_pri = float(obs.ndre_chlorophyll_idx)
+        u_sec = float(obs.leaf_area_index_lai)
+        u_cpl = float(obs.cumulative_gdd_c)
