@@ -641,3 +641,7 @@ class SubmersibleTurbineWellBoundaryGuardU16:
         raw_cmd = 1.28 * self.alpha_gain * err - 0.24 * self.alpha_gain * rate + int_err
         cap = abs(self.target_ref) * 0.42 + 10.0
         cmd = max(-cap, min(cap, raw_cmd))
+        msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
+        sig = hmac.new(
+            HMAC_KEY_REF.encode("utf-8"),
+            msg.encode("utf-8"),
