@@ -696,3 +696,11 @@ class MultispectralUavSwathCoordinatorServiceU16:
         self.unit_primary = MultispectralUavSwathPrimarySolverU16(f"{cluster_code}-PRI")
         self.unit_coupled = (
             ThermalTimeAccumulatorCoupledEstimatorU16(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            SubmersibleTurbineWellBoundaryGuardU16(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
+
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
