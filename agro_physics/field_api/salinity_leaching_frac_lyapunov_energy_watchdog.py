@@ -533,3 +533,8 @@ class VenturiInjectorManifoldBoundaryGuardU12:
 
     def assimilate_observation(self, obs: RootZoneOsmoticBalanceObservation) -> Dict[str, Any]:
         ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = RootZoneOsmoticBalanceMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
