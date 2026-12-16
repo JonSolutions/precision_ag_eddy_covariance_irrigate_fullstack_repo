@@ -518,3 +518,56 @@ class SubmersibleTurbineWellBoundaryGuardU16:
         response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
         potential_energy = (
             0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
+        )
+        stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
+        attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
+        return {
+            "scaled_primary_deviation": round(scaled_p, 7),
+            "nonlinear_transfer": round(response_nl, 7),
+            "constitutive_potential": round(potential_energy, 7),
+            "tangent_stiffness_det": round(stiffness_tangent, 7),
+            "attenuation_factor": round(attenuation, 7),
+        }
+
+    def assimilate_observation(self, obs: MultispectralUavSwathObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = MultispectralUavSwathMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
+        x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
+        f_x0 = x0 + self.step_dt * x1
+        f_x1 = 0.94 * x1 - 0.15 * (x0 - self.target_ref)
+        f_x2 = 0.86 * x2 + 0.14 * obs.cumulative_gdd_c
+        f_x3 = max(0.05, min(2.4, x3 * (1.0 - 0.01 * obs.perturbation_index)))
+        q_var = max(self.band_tol * 0.045, 1e-7)
+        f_p0 = p0 + self.step_dt * p1 + q_var
+        f_p1 = p1 * 0.93 + q_var
+        f_p2 = p2 * 0.95 + q_var
+        f_p3 = p3 * 0.98 + q_var * 0.1
+        y_meas = float(obs.ndre_chlorophyll_idx)
+        r_var = max(self.band_tol * (1.0 + obs.perturbation_index), 1e-6)
+        innov = y_meas - f_x0
+        s_var = f_p0 + r_var
+        g0 = f_p0 / s_var
+        g1 = (0.24 * f_p1) / s_var
+        post_x0 = f_x0 + g0 * innov
+        post_x1 = f_x1 + g1 * innov
+        post_p0 = max((1.0 - g0) * f_p0, 1e-12)
+        post_p1 = max((1.0 - 0.24 * g1) * f_p1, 1e-12)
+        z_sq = (innov ** 2) / max(s_var, 1e-12)
+        z_score = math.sqrt(max(z_sq, 0.0))
+        self.ctx.epoch_ms = obs.epoch_ms
+        self.ctx.vector_x = [post_x0, post_x1, f_x2, f_x3]
+        self.ctx.variance_p = [post_p0, post_p1, f_p2, f_p3]
+        self.ctx.residual_log.append(round(innov, 7))
+        if len(self.ctx.residual_log) > 128:
+            self.ctx.residual_log.pop(0)
+        self._series_buf.append(y_meas)
