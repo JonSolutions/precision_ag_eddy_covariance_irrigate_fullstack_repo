@@ -890,3 +890,7 @@ def compute_sap_flow_heat_pulse_harmonic_jacobian_p8(
         "sech2_sensitivity": round(sech2, 8),
         "jacobian_trace": round(jac_trace, 8),
         "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
+def compute_aquifer_well_drawdown_harmonic_jacobian_p9(
+    state_val: float, ref_val: float, stress_factor: float
