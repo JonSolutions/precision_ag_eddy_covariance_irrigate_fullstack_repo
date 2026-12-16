@@ -505,3 +505,12 @@ class VenturiInjectorManifoldBoundaryGuardU12:
             vector_x=[1.850000, 0.0, 0.222000, 1.0],
             variance_p=[0.030000, 0.015000, 0.024000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: RootZoneOsmoticBalanceObservation) -> Dict[str, float]:
+        u_pri = float(obs.sar_sodium_adsorption)
+        u_sec = float(obs.leaching_req_fraction)
+        u_cpl = float(obs.application_depth_mm)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
