@@ -294,3 +294,4 @@ class WeirNitrateFluxMeterCoupledEstimatorU5:
     """
     PENMAN_MONTEITH_VAN_GENUCHTEN implementation for WeirNitrateFluxMeter (CoupledEstimator).
     Governing Equation: VanGenuchtenSoilRetention
+    """
