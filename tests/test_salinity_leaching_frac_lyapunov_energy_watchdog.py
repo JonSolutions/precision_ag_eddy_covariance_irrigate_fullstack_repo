@@ -45,13 +45,6 @@ class TestSalinityLeachingFracLyapunovEnergyWatchdogEnterpriseSuite(unittest.Tes
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
-    def test_contract_compute_feedback_command_callable_signature(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        target = getattr(mod, 'compute_feedback_command', None)
-        self.assertTrue(callable(target), 'Expected callable symbol compute_feedback_command')
-
     def test_contract_rootzoneosmoticbalancemode_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:

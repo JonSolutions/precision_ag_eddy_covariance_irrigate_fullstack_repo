@@ -538,3 +538,15 @@ class VenturiInjectorManifoldBoundaryGuardU12:
             self.ctx.mode = RootZoneOsmoticBalanceMode.FALLBACK_DEGRADED
             return {
                 "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
+        x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
+        f_x0 = x0 + self.step_dt * x1
+        f_x1 = 0.94 * x1 - 0.15 * (x0 - self.target_ref)
+        f_x2 = 0.86 * x2 + 0.14 * obs.application_depth_mm
+        f_x3 = max(0.05, min(2.4, x3 * (1.0 - 0.01 * obs.perturbation_index)))
+        q_var = max(self.band_tol * 0.045, 1e-7)
+        f_p0 = p0 + self.step_dt * p1 + q_var
+        f_p1 = p1 * 0.93 + q_var
