@@ -690,3 +690,9 @@ class MultispectralUavSwathCoordinatorServiceU16:
     """
     Coordinates MultispectralUavSwath under SPATIAL_HYDROLOGY_DAG.
     """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
+        self.unit_primary = MultispectralUavSwathPrimarySolverU16(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            ThermalTimeAccumulatorCoupledEstimatorU16(f"{cluster_code}-CPL")
