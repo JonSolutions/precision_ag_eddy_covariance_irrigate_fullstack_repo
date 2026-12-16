@@ -671,3 +671,8 @@ class SubmersibleTurbineWellBoundaryGuardU16:
             max_dev = max(max_dev, dev)
             if dev > self.band_tol * 2.4:
                 excursions += 1
+            points.append({
+                "step": float(step_i),
+                "projected": round(pred_v, 5),
+                "deviation": round(dev, 5),
+            })
