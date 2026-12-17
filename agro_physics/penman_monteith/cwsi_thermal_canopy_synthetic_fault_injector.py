@@ -332,3 +332,7 @@ class WeirNitrateFluxMeterCoupledEstimatorU17:
             "tangent_stiffness_det": round(stiffness_tangent, 7),
             "attenuation_factor": round(attenuation, 7),
         }
+
+    def assimilate_observation(self, obs: InfraredRadiometerBoomObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
