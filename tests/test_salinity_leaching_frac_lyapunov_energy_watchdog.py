@@ -87,7 +87,7 @@ class TestSalinityLeachingFracLyapunovEnergyWatchdogEnterpriseSuite(unittest.Tes
         self.assertIsNotNone(result, 'Expected structured return payload, got None')
         self.assertIsInstance(result, dict)
         self.assertIn('normalized_residual', result)
-        self.assertIn('sech2_sensitivity', result)
+        self.assertIn('sechh2_sensitivity', result)
         self.assertIn('jacobian_trace', result)
         self.assertIn('eigen_stability_margin', result)
 
