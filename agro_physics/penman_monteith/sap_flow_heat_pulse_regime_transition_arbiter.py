@@ -205,3 +205,12 @@ class GranierTrunkThermistorPrimarySolverU9:
                 self.ctx.mode = GranierTrunkThermistorMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = GranierTrunkThermistorMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = GranierTrunkThermistorMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = GranierTrunkThermistorMode.OPTIMAL_TRACKING
+
+    def compute_statistical_diagnostics(self) -> Dict[str, float]:
