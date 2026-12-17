@@ -755,3 +755,4 @@ class RootZoneOsmoticBalanceCoordinatorServiceU12:
                 quorum_valid=True,
             )
             items.append(obs)
+        return items
