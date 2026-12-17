@@ -487,3 +487,4 @@ class AnemometerDropSizerCoupledEstimatorU8:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
