@@ -185,3 +185,15 @@ class GranierTrunkThermistorPrimarySolverU9:
         )
         self._update_operating_mode(z_score, obs.quorum_valid)
         self._step_seq += 1
+        return {
+            "status": "ASSIMILATED",
+            "station_id": self.station_id,
+            "posterior_state": round(post_x0, 6),
+            "posterior_rate": round(post_x1, 6),
+            "innovation": round(innov, 6),
+            "kalman_gain": round(g0, 6),
+            "z_score": round(z_score, 5),
+            "uncertainty_trace": round(self.ctx.trace_uncertainty(), 7),
+            "mode": self.ctx.mode.value,
+            "seq": self._step_seq,
+        }
