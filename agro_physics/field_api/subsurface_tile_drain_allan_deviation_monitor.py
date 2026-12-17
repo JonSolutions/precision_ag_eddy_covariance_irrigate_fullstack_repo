@@ -499,3 +499,12 @@ class TdrCapacitanceProbeBoundaryGuardU8:
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
         self.target_ref: float = 0.280000
+        self.band_tol: float = 0.006000
+        self.ctx = WeirNitrateFluxMeterEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[0.280000, 0.0, 0.033600, 1.0],
+            variance_p=[0.006000, 0.003000, 0.004800, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
