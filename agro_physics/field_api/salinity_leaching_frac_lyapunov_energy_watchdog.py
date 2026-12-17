@@ -757,3 +757,12 @@ class RootZoneOsmoticBalanceCoordinatorServiceU12:
             items.append(obs)
         return items
 
+
+def verify_salinity_leach_unit_12() -> Dict[str, Any]:
+    svc = RootZoneOsmoticBalanceCoordinatorServiceU12("VERIFY-CLUSTER-12")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
