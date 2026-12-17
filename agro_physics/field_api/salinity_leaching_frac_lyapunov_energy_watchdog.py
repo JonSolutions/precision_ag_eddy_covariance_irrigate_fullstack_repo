@@ -766,3 +766,16 @@ def verify_salinity_leach_unit_12() -> Dict[str, Any]:
         "verified": res["count"] == 14,
         "summary": res,
     }
+
+
+if __name__ == "__main__":
+    out = verify_salinity_leach_unit_12()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
