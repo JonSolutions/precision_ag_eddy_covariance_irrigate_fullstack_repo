@@ -767,3 +767,9 @@ def verify_red_edge_ndre__unit_16() -> Dict[str, Any]:
         "summary": res,
     }
 
+
+if __name__ == "__main__":
+    out = verify_red_edge_ndre__unit_16()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
