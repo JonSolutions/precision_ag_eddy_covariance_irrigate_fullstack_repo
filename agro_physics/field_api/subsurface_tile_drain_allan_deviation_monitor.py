@@ -508,3 +508,7 @@ class TdrCapacitanceProbeBoundaryGuardU8:
         self._series_buf: List[float] = []
         self._zscore_buf: List[float] = []
         self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: WeirNitrateFluxMeterObservation) -> Dict[str, float]:
+        u_pri = float(obs.drainage_outflow_l_s)
+        u_sec = float(obs.leached_no3_kg_ha)
