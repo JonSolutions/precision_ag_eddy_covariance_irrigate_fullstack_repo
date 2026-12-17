@@ -521,3 +521,4 @@ class TdrCapacitanceProbeBoundaryGuardU8:
             + 0.22 * u_cpl * response_nl
             + 1e-4 * (u_sec ** 2)
         )
+        stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
