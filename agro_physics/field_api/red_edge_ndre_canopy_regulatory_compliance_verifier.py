@@ -807,3 +807,4 @@ def compute_red_edge_ndre_canopy_harmonic_jacobian_p3(
 ) -> Dict[str, float]:
     denom = max(abs(ref_val), 1e-9)
     norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
