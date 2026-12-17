@@ -686,3 +686,13 @@ class VenturiInjectorManifoldBoundaryGuardU12:
             "preview": points[:5],
         }
 
+class RootZoneOsmoticBalanceCoordinatorServiceU12:
+    """
+    Coordinates RootZoneOsmoticBalance under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
+        self.unit_primary = RootZoneOsmoticBalancePrimarySolverU12(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            PulseWidthNozzleBankCoupledEstimatorU12(f"{cluster_code}-CPL")
