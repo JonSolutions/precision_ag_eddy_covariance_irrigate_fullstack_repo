@@ -266,3 +266,4 @@ class EddySonicTowerPrimarySolverU1:
         x_cur = self.ctx.vector_x[0]
         max_dev = 0.0
         excursions = 0
+        points: List[Dict[str, float]] = []
