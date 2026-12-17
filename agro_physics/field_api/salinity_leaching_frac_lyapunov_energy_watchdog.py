@@ -696,3 +696,17 @@ class RootZoneOsmoticBalanceCoordinatorServiceU12:
         self.unit_primary = RootZoneOsmoticBalancePrimarySolverU12(f"{cluster_code}-PRI")
         self.unit_coupled = (
             PulseWidthNozzleBankCoupledEstimatorU12(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            VenturiInjectorManifoldBoundaryGuardU12(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
+
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
+        trips = 0
+        for obs in batch:
+            out_1 = self.unit_primary.assimilate_observation(obs)
+            out_2 = self.unit_coupled.assimilate_observation(obs)
+            out_3 = self.unit_boundary.assimilate_observation(obs)
+            model_eval = self.unit_primary.evaluate_constitutive_model(obs)
