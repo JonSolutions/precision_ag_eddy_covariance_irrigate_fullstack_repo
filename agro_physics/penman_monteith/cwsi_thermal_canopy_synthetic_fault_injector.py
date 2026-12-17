@@ -307,3 +307,10 @@ class WeirNitrateFluxMeterCoupledEstimatorU17:
             vector_x=[4.200000, 0.0, 0.504000, 1.0],
             variance_p=[0.090000, 0.045000, 0.072000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: InfraredRadiometerBoomObservation) -> Dict[str, float]:
+        u_pri = float(obs.canopy_minus_air_c)
+        u_sec = float(obs.crop_water_stress_cwsi)
