@@ -724,3 +724,5 @@ class RootZoneOsmoticBalanceCoordinatorServiceU12:
             }
             outputs.append(rec)
             self.history_log.append(rec)
+        if len(self.history_log) > 200:
+            self.history_log = self.history_log[-200:]
