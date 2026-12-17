@@ -205,3 +205,14 @@ class EddySonicTowerPrimarySolverU1:
                 self.ctx.mode = EddySonicTowerMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = EddySonicTowerMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = EddySonicTowerMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = EddySonicTowerMode.OPTIMAL_TRACKING
+
+    def compute_statistical_diagnostics(self) -> Dict[str, float]:
+        if len(self._series_buf) < 4:
+            return {
