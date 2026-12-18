@@ -375,3 +375,6 @@ class WeirNitrateFluxMeterCoupledEstimatorU5:
         self._series_buf.append(y_meas)
         if len(self._series_buf) > 128:
             self._series_buf.pop(0)
+        self._zscore_buf.append(z_score)
+        if len(self._zscore_buf) > 128:
+            self._zscore_buf.pop(0)
