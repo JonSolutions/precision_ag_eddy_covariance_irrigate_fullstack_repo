@@ -321,3 +321,4 @@ class MultispectralUavSwathCoupledEstimatorU1:
         potential_energy = (
             0.5 * (u_pri - self.target_ref) ** 2
             + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
