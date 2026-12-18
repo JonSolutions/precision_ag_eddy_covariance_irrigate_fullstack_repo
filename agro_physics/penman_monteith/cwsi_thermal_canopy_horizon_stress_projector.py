@@ -365,3 +365,4 @@ class WeirNitrateFluxMeterCoupledEstimatorU5:
         post_p0 = max((1.0 - g0) * f_p0, 1e-12)
         post_p1 = max((1.0 - 0.24 * g1) * f_p1, 1e-12)
         z_sq = (innov ** 2) / max(s_var, 1e-12)
+        z_score = math.sqrt(max(z_sq, 0.0))
