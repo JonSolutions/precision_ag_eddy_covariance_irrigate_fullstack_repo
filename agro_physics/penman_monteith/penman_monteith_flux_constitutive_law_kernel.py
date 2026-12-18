@@ -307,3 +307,17 @@ class MultispectralUavSwathCoupledEstimatorU1:
             vector_x=[3.850000, 0.0, 0.462000, 1.0],
             variance_p=[0.050000, 0.025000, 0.040000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: EddySonicTowerObservation) -> Dict[str, float]:
+        u_pri = float(obs.latent_heat_le_wm2)
+        u_sec = float(obs.reference_eto_mm_day)
+        u_cpl = float(obs.ndre_chlorophyll_idx)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
