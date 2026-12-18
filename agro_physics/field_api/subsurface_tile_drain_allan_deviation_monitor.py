@@ -550,3 +550,7 @@ class TdrCapacitanceProbeBoundaryGuardU8:
         q_var = max(self.band_tol * 0.045, 1e-7)
         f_p0 = p0 + self.step_dt * p1 + q_var
         f_p1 = p1 * 0.93 + q_var
+        f_p2 = p2 * 0.95 + q_var
+        f_p3 = p3 * 0.98 + q_var * 0.1
+        y_meas = float(obs.drainage_outflow_l_s)
+        r_var = max(self.band_tol * (1.0 + obs.perturbation_index), 1e-6)
