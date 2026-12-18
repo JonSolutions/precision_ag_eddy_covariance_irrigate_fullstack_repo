@@ -589,3 +589,8 @@ class TdrCapacitanceProbeBoundaryGuardU8:
             "innovation": round(innov, 6),
             "kalman_gain": round(g0, 6),
             "z_score": round(z_score, 5),
+            "uncertainty_trace": round(self.ctx.trace_uncertainty(), 7),
+            "mode": self.ctx.mode.value,
+            "seq": self._step_seq,
+        }
+
