@@ -214,3 +214,10 @@ class GranierTrunkThermistorPrimarySolverU9:
             self.ctx.mode = GranierTrunkThermistorMode.OPTIMAL_TRACKING
 
     def compute_statistical_diagnostics(self) -> Dict[str, float]:
+        if len(self._series_buf) < 4:
+            return {
+                "sample_mean": self.target_ref,
+                "sample_stdev": 0.0,
+                "allan_deviation": 0.0,
+                "peak_to_rms": 1.0,
+            }
