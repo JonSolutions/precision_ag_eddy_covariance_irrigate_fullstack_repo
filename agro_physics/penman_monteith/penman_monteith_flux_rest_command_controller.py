@@ -292,3 +292,6 @@ class EddySonicTowerPrimarySolverU13:
 
 class MultispectralUavSwathCoupledEstimatorU13:
     """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for MultispectralUavSwath (CoupledEstimator).
+    Governing Equation: VanGenuchtenSoilRetention
+    """
