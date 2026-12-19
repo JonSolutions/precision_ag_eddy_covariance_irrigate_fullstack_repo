@@ -505,3 +505,9 @@ class AnemometerDropSizerBoundaryGuardU17:
             vector_x=[2.150000, 0.0, 0.258000, 1.0],
             variance_p=[0.040000, 0.020000, 0.032000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: InfraredRadiometerBoomObservation) -> Dict[str, float]:
+        u_pri = float(obs.canopy_minus_air_c)
