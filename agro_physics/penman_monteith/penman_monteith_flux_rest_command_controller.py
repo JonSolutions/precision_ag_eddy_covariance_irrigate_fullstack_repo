@@ -344,3 +344,6 @@ class MultispectralUavSwathCoupledEstimatorU13:
                 "mode": self.ctx.mode.value,
             }
         x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
+        f_x0 = x0 + self.step_dt * x1
+        f_x1 = 0.94 * x1 - 0.15 * (x0 - self.target_ref)
