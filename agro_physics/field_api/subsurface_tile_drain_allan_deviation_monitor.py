@@ -688,3 +688,4 @@ class TdrCapacitanceProbeBoundaryGuardU8:
 
 class WeirNitrateFluxMeterCoordinatorServiceU8:
     """
+    Coordinates WeirNitrateFluxMeter under SPATIAL_HYDROLOGY_DAG.
