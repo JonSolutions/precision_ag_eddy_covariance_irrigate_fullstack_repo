@@ -943,3 +943,5 @@ def compute_penman_monteith_flux_harmonic_jacobian_p12(
     denom = max(abs(ref_val), 1e-9)
     norm = (state_val - ref_val) / denom
     sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
