@@ -292,3 +292,5 @@ class GranierTrunkThermistorPrimarySolverU9:
 
 class RootZoneOsmoticBalanceCoupledEstimatorU9:
     """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for RootZoneOsmoticBalance (CoupledEstimator).
+    Governing Equation: VanGenuchtenSoilRetention
