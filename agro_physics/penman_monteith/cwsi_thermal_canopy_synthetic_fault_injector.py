@@ -511,3 +511,6 @@ class AnemometerDropSizerBoundaryGuardU17:
 
     def evaluate_constitutive_model(self, obs: InfraredRadiometerBoomObservation) -> Dict[str, float]:
         u_pri = float(obs.canopy_minus_air_c)
+        u_sec = float(obs.crop_water_stress_cwsi)
+        u_cpl = float(obs.drainage_outflow_l_s)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
