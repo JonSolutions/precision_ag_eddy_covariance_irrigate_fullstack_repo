@@ -486,3 +486,9 @@ class WeirNitrateFluxMeterCoupledEstimatorU17:
             "excursion_steps": excursions,
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
+        }
+
+class AnemometerDropSizerBoundaryGuardU17:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for AnemometerDropSizer (BoundaryGuard).
+    Governing Equation: FAO56PenmanMonteithETo
