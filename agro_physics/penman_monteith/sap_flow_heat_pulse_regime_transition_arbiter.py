@@ -312,3 +312,11 @@ class RootZoneOsmoticBalanceCoupledEstimatorU9:
         self._step_seq: int = 0
 
     def evaluate_constitutive_model(self, obs: GranierTrunkThermistorObservation) -> Dict[str, float]:
+        u_pri = float(obs.transpiration_l_tree_d)
+        u_sec = float(obs.stomatal_conduct_mmol)
+        u_cpl = float(obs.sar_sodium_adsorption)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
