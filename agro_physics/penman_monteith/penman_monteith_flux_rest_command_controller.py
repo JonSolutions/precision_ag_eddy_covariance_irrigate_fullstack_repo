@@ -302,3 +302,15 @@ class MultispectralUavSwathCoupledEstimatorU13:
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
         self.target_ref: float = 3.850000
         self.band_tol: float = 0.050000
+        self.ctx = EddySonicTowerEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[3.850000, 0.0, 0.462000, 1.0],
+            variance_p=[0.050000, 0.025000, 0.040000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: EddySonicTowerObservation) -> Dict[str, float]:
+        u_pri = float(obs.latent_heat_le_wm2)
+        u_sec = float(obs.reference_eto_mm_day)
