@@ -458,3 +458,6 @@ class WeirNitrateFluxMeterCoupledEstimatorU5:
             "mode": self.ctx.mode.value,
             "hmac_sig": sig,
         }
+
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
