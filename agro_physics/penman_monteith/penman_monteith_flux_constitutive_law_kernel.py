@@ -531,3 +531,9 @@ class ThermalTimeAccumulatorBoundaryGuardU1:
             "attenuation_factor": round(attenuation, 7),
         }
 
+    def assimilate_observation(self, obs: EddySonicTowerObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = EddySonicTowerMode.FALLBACK_DEGRADED
+            return {
