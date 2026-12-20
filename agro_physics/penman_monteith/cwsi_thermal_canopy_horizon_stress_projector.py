@@ -490,3 +490,6 @@ class WeirNitrateFluxMeterCoupledEstimatorU5:
 
 class AnemometerDropSizerBoundaryGuardU5:
     """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for AnemometerDropSizer (BoundaryGuard).
+    Governing Equation: FAO56PenmanMonteithETo
+    """
