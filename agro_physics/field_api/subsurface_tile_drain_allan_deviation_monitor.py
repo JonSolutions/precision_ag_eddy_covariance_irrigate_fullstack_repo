@@ -754,3 +754,6 @@ class WeirNitrateFluxMeterCoordinatorServiceU8:
                 environmental_load=round(1.0 + 0.03 * abs(w), 5),
                 quorum_valid=True,
             )
+            items.append(obs)
+        return items
+
