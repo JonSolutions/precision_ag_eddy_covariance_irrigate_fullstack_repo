@@ -501,3 +501,7 @@ class AnemometerDropSizerBoundaryGuardU5:
         self.target_ref: float = 2.150000
         self.band_tol: float = 0.040000
         self.ctx = InfraredRadiometerBoomEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[2.150000, 0.0, 0.258000, 1.0],
+            variance_p=[0.040000, 0.020000, 0.032000, 0.02],
+        )
