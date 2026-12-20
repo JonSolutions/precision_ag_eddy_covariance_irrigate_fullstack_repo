@@ -437,3 +437,44 @@ class MultispectralUavSwathCoupledEstimatorU1:
 
     def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
         sp = setpoint_override if setpoint_override > -1e8 else self.target_ref
+        err = sp - self.ctx.vector_x[0]
+        rate = self.ctx.vector_x[1]
+        int_err = sum(self.ctx.residual_log[-16:]) * 0.035
+        raw_cmd = 1.28 * self.alpha_gain * err - 0.24 * self.alpha_gain * rate + int_err
+        cap = abs(self.target_ref) * 0.42 + 10.0
+        cmd = max(-cap, min(cap, raw_cmd))
+        msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
+        sig = hmac.new(
+            HMAC_KEY_REF.encode("utf-8"),
+            msg.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
+        return {
+            "station_id": self.station_id,
+            "setpoint": round(sp, 5),
+            "error": round(err, 6),
+            "actuation": round(cmd, 6),
+            "clamped": abs(raw_cmd) > cap,
+            "mode": self.ctx.mode.value,
+            "hmac_sig": sig,
+        }
+
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
+        x_cur = self.ctx.vector_x[0]
+        max_dev = 0.0
+        excursions = 0
+        points: List[Dict[str, float]] = []
+        for step_i in range(1, h_steps + 1):
+            ang = step_i * 0.36 + 3
+            osc = math.sin(ang) * self.band_tol * 1.35 + 0.3 * math.cos(ang * 2.1) * self.band_tol
+            pred_v = x_cur + osc
+            dev = abs(pred_v - self.target_ref)
+            max_dev = max(max_dev, dev)
+            if dev > self.band_tol * 2.4:
+                excursions += 1
+            points.append({
+                "step": float(step_i),
+                "projected": round(pred_v, 5),
+                "deviation": round(dev, 5),
+            })
