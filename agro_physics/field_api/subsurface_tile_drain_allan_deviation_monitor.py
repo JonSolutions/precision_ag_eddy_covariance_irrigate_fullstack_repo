@@ -735,3 +735,5 @@ class WeirNitrateFluxMeterCoordinatorServiceU8:
             "latest": outputs[-1] if outputs else None,
         }
 
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
