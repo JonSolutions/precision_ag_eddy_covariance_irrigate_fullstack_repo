@@ -748,3 +748,9 @@ class WeirNitrateFluxMeterCoordinatorServiceU8:
                 leached_no3_kg_ha=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
                 spray_drift_loss_pct=round(
                     REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                matric_suction_kpa=round(0.280000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
