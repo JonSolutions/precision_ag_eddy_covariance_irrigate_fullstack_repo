@@ -488,3 +488,5 @@ class WeirNitrateFluxMeterCoupledEstimatorU5:
             "preview": points[:5],
         }
 
+class AnemometerDropSizerBoundaryGuardU5:
+    """
