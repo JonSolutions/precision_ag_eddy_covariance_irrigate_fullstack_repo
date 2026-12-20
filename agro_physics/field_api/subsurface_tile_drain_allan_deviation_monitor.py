@@ -708,3 +708,30 @@ class WeirNitrateFluxMeterCoordinatorServiceU8:
         for obs in batch:
             out_1 = self.unit_primary.assimilate_observation(obs)
             out_2 = self.unit_coupled.assimilate_observation(obs)
+            out_3 = self.unit_boundary.assimilate_observation(obs)
+            model_eval = self.unit_primary.evaluate_constitutive_model(obs)
+            cmd = self.unit_primary.compute_feedback_command()
+            if out_1.get("mode") == "PROTECTIVE_TRIP":
+                trips += 1
+            rec = {
+                "obs_id": obs.obs_id,
+                "epoch_ms": obs.epoch_ms,
+                "primary": out_1,
+                "coupled": out_2,
+                "boundary": out_3,
+                "constitutive": model_eval,
+                "feedback": cmd,
+            }
+            outputs.append(rec)
+            self.history_log.append(rec)
+        if len(self.history_log) > 200:
+            self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
