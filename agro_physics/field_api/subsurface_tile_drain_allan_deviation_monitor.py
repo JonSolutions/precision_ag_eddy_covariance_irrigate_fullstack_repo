@@ -847,3 +847,5 @@ def compute_fertigation_ec_ph_skid_harmonic_jacobian_p5(
         "eigen_stability_margin": round(eigen_margin, 8),
     }
 
+def compute_growing_degree_pheno_harmonic_jacobian_p6(
+    state_val: float, ref_val: float, stress_factor: float
