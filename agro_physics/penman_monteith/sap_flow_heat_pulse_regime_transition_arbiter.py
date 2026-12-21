@@ -535,3 +535,9 @@ class PulseWidthNozzleBankBoundaryGuardU9:
         ok, reasons = obs.verify_integrity()
         if not ok:
             self.ctx.trip_streak += 1
+            self.ctx.mode = GranierTrunkThermistorMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
