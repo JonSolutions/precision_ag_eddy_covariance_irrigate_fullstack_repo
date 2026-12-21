@@ -486,3 +486,38 @@ class RootZoneOsmoticBalanceCoupledEstimatorU9:
             "excursion_steps": excursions,
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
+        }
+
+class PulseWidthNozzleBankBoundaryGuardU9:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for PulseWidthNozzleBank (BoundaryGuard).
+    Governing Equation: FAO56PenmanMonteithETo
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 92.500000
+        self.band_tol: float = 0.450000
+        self.ctx = GranierTrunkThermistorEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[92.500000, 0.0, 11.100000, 1.0],
+            variance_p=[0.450000, 0.225000, 0.360000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: GranierTrunkThermistorObservation) -> Dict[str, float]:
+        u_pri = float(obs.transpiration_l_tree_d)
+        u_sec = float(obs.stomatal_conduct_mmol)
+        u_cpl = float(obs.sar_sodium_adsorption)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
+        )
