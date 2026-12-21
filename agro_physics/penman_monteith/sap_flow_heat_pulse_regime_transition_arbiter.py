@@ -581,3 +581,4 @@ class PulseWidthNozzleBankBoundaryGuardU9:
         )
         self._update_operating_mode(z_score, obs.quorum_valid)
         self._step_seq += 1
+        return {
