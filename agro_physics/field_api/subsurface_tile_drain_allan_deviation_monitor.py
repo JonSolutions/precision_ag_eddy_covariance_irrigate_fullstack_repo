@@ -878,3 +878,7 @@ def compute_subsurface_tile_drain_harmonic_jacobian_p7(
     }
 
 def compute_sap_flow_heat_pulse_harmonic_jacobian_p8(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
