@@ -597,3 +597,9 @@ class AnemometerDropSizerBoundaryGuardU5:
     def _update_operating_mode(self, z_score: float, quorum_ok: bool) -> None:
         if not quorum_ok or z_score > 5.8:
             self.ctx.trip_streak += 1
+            if self.ctx.trip_streak >= 3:
+                self.ctx.mode = InfraredRadiometerBoomMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = InfraredRadiometerBoomMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
