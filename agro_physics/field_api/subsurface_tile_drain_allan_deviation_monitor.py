@@ -757,3 +757,12 @@ class WeirNitrateFluxMeterCoordinatorServiceU8:
             items.append(obs)
         return items
 
+
+def verify_subsurface_til_unit_8() -> Dict[str, Any]:
+    svc = WeirNitrateFluxMeterCoordinatorServiceU8("VERIFY-CLUSTER-08")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
