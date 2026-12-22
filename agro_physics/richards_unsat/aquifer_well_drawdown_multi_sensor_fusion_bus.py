@@ -54,3 +54,9 @@ class SubmersibleTurbineWellObservation:
         issues: List[str] = []
         if self.epoch_ms <= 0:
             issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.dynamic_water_level_m):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.specific_capacity_l_s_m):
+            issues.append("non_finite_primary_channels")
+        if not math.isfinite(self.latent_heat_le_wm2):
+            issues.append("non_finite_cpl")
