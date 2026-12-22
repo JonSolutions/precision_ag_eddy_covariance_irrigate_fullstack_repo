@@ -666,3 +666,45 @@ class PulseWidthNozzleBankBoundaryGuardU9:
         for step_i in range(1, h_steps + 1):
             ang = step_i * 0.36 + 12
             osc = math.sin(ang) * self.band_tol * 1.35 + 0.3 * math.cos(ang * 2.1) * self.band_tol
+            pred_v = x_cur + osc
+            dev = abs(pred_v - self.target_ref)
+            max_dev = max(max_dev, dev)
+            if dev > self.band_tol * 2.4:
+                excursions += 1
+            points.append({
+                "step": float(step_i),
+                "projected": round(pred_v, 5),
+                "deviation": round(dev, 5),
+            })
+        reliability = max(0.0, 1.0 - excursions / float(h_steps))
+        return {
+            "station_id": self.station_id,
+            "horizon": h_steps,
+            "max_deviation": round(max_dev, 6),
+            "excursion_steps": excursions,
+            "reliability_score": round(reliability, 5),
+            "preview": points[:5],
+        }
+
+class GranierTrunkThermistorCoordinatorServiceU9:
+    """
+    Coordinates GranierTrunkThermistor under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
+        self.unit_primary = GranierTrunkThermistorPrimarySolverU9(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            RootZoneOsmoticBalanceCoupledEstimatorU9(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            PulseWidthNozzleBankBoundaryGuardU9(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
+
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
+        trips = 0
+        for obs in batch:
+            out_1 = self.unit_primary.assimilate_observation(obs)
+            out_2 = self.unit_coupled.assimilate_observation(obs)
