@@ -40,3 +40,13 @@ class SubmersibleTurbineWellMode(str, Enum):
 @dataclass(frozen=True)
 class SubmersibleTurbineWellObservation:
     obs_id: str
+    station_id: str
+    epoch_ms: int
+    dynamic_water_level_m: float
+    specific_capacity_l_s_m: float
+    latent_heat_le_wm2: float
+    ndre_chlorophyll_idx: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
