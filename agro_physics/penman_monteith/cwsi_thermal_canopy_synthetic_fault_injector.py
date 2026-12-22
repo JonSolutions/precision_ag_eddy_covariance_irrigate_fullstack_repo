@@ -689,3 +689,12 @@ class AnemometerDropSizerBoundaryGuardU17:
 class InfraredRadiometerBoomCoordinatorServiceU17:
     """
     Coordinates InfraredRadiometerBoom under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
+        self.unit_primary = InfraredRadiometerBoomPrimarySolverU17(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            WeirNitrateFluxMeterCoupledEstimatorU17(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
