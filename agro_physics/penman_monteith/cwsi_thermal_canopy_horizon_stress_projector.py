@@ -740,3 +740,15 @@ class InfraredRadiometerBoomCoordinatorServiceU5:
         t0 = 1763610000000
         for i in range(max(1, min(n, 48))):
             w = math.sin(i * 0.42)
+            obs = InfraredRadiometerBoomObservation(
+                obs_id=f"PRECIS-OBS-{i:04d}",
+                station_id=self.cluster_code,
+                epoch_ms=t0 + i * 20,
+                canopy_minus_air_c=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
+                crop_water_stress_cwsi=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
+                drainage_outflow_l_s=round(
+                    REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                spray_drift_loss_pct=round(2.150000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
