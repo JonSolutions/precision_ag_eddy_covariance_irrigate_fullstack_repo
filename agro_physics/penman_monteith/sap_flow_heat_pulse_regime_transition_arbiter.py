@@ -582,3 +582,22 @@ class PulseWidthNozzleBankBoundaryGuardU9:
         self._update_operating_mode(z_score, obs.quorum_valid)
         self._step_seq += 1
         return {
+            "status": "ASSIMILATED",
+            "station_id": self.station_id,
+            "posterior_state": round(post_x0, 6),
+            "posterior_rate": round(post_x1, 6),
+            "innovation": round(innov, 6),
+            "kalman_gain": round(g0, 6),
+            "z_score": round(z_score, 5),
+            "uncertainty_trace": round(self.ctx.trace_uncertainty(), 7),
+            "mode": self.ctx.mode.value,
+            "seq": self._step_seq,
+        }
+
+    def _update_operating_mode(self, z_score: float, quorum_ok: bool) -> None:
+        if not quorum_ok or z_score > 5.8:
+            self.ctx.trip_streak += 1
+            if self.ctx.trip_streak >= 3:
+                self.ctx.mode = GranierTrunkThermistorMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = GranierTrunkThermistorMode.TRANSIENT_SUPPRESSION
