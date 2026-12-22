@@ -731,3 +731,12 @@ class InfraredRadiometerBoomCoordinatorServiceU5:
             "count": len(outputs),
             "trips": trips,
             "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
+        for i in range(max(1, min(n, 48))):
+            w = math.sin(i * 0.42)

@@ -45,6 +45,20 @@ class TestCwsiThermalCanopyHorizonStressProjectorEnterpriseSuite(unittest.TestCa
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_contract_synthesize_test_observations_callable_signature(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        target = getattr(mod, 'synthesize_test_observations', None)
+        self.assertTrue(callable(target), 'Expected callable symbol synthesize_test_observations')
+
+    def test_contract_infraredradiometerboommode_class_export(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        cls_obj = getattr(mod, 'InfraredRadiometerBoomMode', None)
+        self.assertIsNotNone(cls_obj, 'Expected class InfraredRadiometerBoomMode to be exported')
+
     def test_contract_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
