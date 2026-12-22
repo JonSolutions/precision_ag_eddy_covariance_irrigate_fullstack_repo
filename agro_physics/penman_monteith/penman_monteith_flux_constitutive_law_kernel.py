@@ -758,3 +758,13 @@ class EddySonicTowerCoordinatorServiceU1:
         return items
 
 
+def verify_penman_monteit_unit_1() -> Dict[str, Any]:
+    svc = EddySonicTowerCoordinatorServiceU1("VERIFY-CLUSTER-01")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
