@@ -936,3 +936,6 @@ def compute_salinity_leaching_frac_harmonic_jacobian_p11(
         "jacobian_trace": round(jac_trace, 8),
         "eigen_stability_margin": round(eigen_margin, 8),
     }
+
+def compute_penman_monteith_flux_harmonic_jacobian_p12(
+    state_val: float, ref_val: float, stress_factor: float
