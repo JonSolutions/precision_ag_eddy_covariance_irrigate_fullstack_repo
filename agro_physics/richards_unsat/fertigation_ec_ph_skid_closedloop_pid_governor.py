@@ -18,3 +18,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+LOG = logging.getLogger("precision_ag.fertigation_ec")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
+FORMULA_PRIMARY_SCALE: float = 2.85000000e-01
+FORMULA_SECONDARY_SCALE: float = 2.20000000e-01
+REF_SETPOINT_1: float = 1.850000
+REF_BAND_1: float = 0.030000
