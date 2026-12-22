@@ -702,3 +702,10 @@ class EddySonicTowerCoordinatorServiceU1:
         )
         self.history_log: List[Dict[str, Any]] = []
 
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
+        trips = 0
+        for obs in batch:
+            out_1 = self.unit_primary.assimilate_observation(obs)
+            out_2 = self.unit_coupled.assimilate_observation(obs)
+            out_3 = self.unit_boundary.assimilate_observation(obs)
