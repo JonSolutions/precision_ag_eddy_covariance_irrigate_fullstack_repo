@@ -693,3 +693,11 @@ class EddySonicTowerCoordinatorServiceU1:
 
     def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
         self.cluster_code: str = cluster_code
+        self.unit_primary = EddySonicTowerPrimarySolverU1(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            MultispectralUavSwathCoupledEstimatorU1(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            ThermalTimeAccumulatorBoundaryGuardU1(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
