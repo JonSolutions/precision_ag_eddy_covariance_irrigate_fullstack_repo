@@ -685,3 +685,7 @@ class AnemometerDropSizerBoundaryGuardU17:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
+class InfraredRadiometerBoomCoordinatorServiceU17:
+    """
+    Coordinates InfraredRadiometerBoom under SPATIAL_HYDROLOGY_DAG.
