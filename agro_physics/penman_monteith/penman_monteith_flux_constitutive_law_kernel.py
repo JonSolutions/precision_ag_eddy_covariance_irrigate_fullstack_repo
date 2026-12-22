@@ -681,3 +681,11 @@ class ThermalTimeAccumulatorBoundaryGuardU1:
             "station_id": self.station_id,
             "horizon": h_steps,
             "max_deviation": round(max_dev, 6),
+            "excursion_steps": excursions,
+            "reliability_score": round(reliability, 5),
+            "preview": points[:5],
+        }
+
+class EddySonicTowerCoordinatorServiceU1:
+    """
+    Coordinates EddySonicTower under SPATIAL_HYDROLOGY_DAG.
