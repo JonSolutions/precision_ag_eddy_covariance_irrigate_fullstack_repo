@@ -701,3 +701,4 @@ class EddySonicTowerCoordinatorServiceU1:
             ThermalTimeAccumulatorBoundaryGuardU1(f"{cluster_code}-BND")
         )
         self.history_log: List[Dict[str, Any]] = []
+
