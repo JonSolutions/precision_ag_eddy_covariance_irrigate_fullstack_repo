@@ -911,3 +911,4 @@ def compute_wind_drift_evap_loss_harmonic_jacobian_p10(
     state_val: float, ref_val: float, stress_factor: float
 ) -> Dict[str, float]:
     denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
