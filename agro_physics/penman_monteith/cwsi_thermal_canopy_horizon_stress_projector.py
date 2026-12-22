@@ -752,3 +752,67 @@ class InfraredRadiometerBoomCoordinatorServiceU5:
                 spray_drift_loss_pct=round(2.150000 * (1.0 + 0.002 * w), 6),
                 perturbation_index=round(0.02 + 0.01 * abs(w), 5),
                 environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
+            items.append(obs)
+        return items
+
+
+def verify_cwsi_thermal_c_unit_5() -> Dict[str, Any]:
+    svc = InfraredRadiometerBoomCoordinatorServiceU5("VERIFY-CLUSTER-05")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
+if __name__ == "__main__":
+    out = verify_cwsi_thermal_c_unit_5()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
+    return {
+        "normalized_residual": round(norm, 8),
+        "sech2_sensitivity": round(sech2, 8),
+        "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
+def compute_vri_center_pivot_zone_harmonic_jacobian_p2(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
+    return {
+        "normalized_residual": round(norm, 8),
+        "sech2_sensitivity": round(sech2, 8),
+        "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
+def compute_red_edge_ndre_canopy_harmonic_jacobian_p3(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
+    return {
+        "normalized_residual": round(norm, 8),
+        "sech2_sensitivity": round(sech2, 8),
+        "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
