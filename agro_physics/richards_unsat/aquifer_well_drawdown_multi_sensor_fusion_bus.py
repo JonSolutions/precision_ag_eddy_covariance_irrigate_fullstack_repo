@@ -5,3 +5,38 @@ Standard: FAO-56-ASABE-S626-ISO11783-2026
 Formulation: VanGenuchtenSoilRetention (scale=2.8500e-01)
 """
 
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
+import os
+import statistics
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+LOG = logging.getLogger("precision_ag.aquifer_well_d")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
+FORMULA_PRIMARY_SCALE: float = 2.85000000e-01
+FORMULA_SECONDARY_SCALE: float = 2.20000000e-01
+REF_SETPOINT_1: float = 48.500000
+REF_BAND_1: float = 0.350000
+REF_SETPOINT_2: float = 6.450000
+REF_BAND_2: float = 0.120000
+
+
+class SubmersibleTurbineWellMode(str, Enum):
+    STANDBY_IDLE = "STANDBY_IDLE"
+    CALIBRATION_HOLD = "CALIBRATION_HOLD"
+    OPTIMAL_TRACKING = "OPTIMAL_TRACKING"
+    TRANSIENT_SUPPRESSION = "TRANSIENT_SUPPRESSION"
+    FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
+    PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
+
+
+@dataclass(frozen=True)
+class SubmersibleTurbineWellObservation:
+    obs_id: str
