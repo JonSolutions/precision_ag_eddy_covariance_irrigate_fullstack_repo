@@ -707,3 +707,5 @@ class InfraredRadiometerBoomCoordinatorServiceU17:
         trips = 0
         for obs in batch:
             out_1 = self.unit_primary.assimilate_observation(obs)
+            out_2 = self.unit_coupled.assimilate_observation(obs)
+            out_3 = self.unit_boundary.assimilate_observation(obs)
