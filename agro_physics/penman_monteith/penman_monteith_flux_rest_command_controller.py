@@ -487,3 +487,10 @@ class MultispectralUavSwathCoupledEstimatorU13:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
+class ThermalTimeAccumulatorBoundaryGuardU13:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for ThermalTimeAccumulator (BoundaryGuard).
+    Governing Equation: FAO56PenmanMonteithETo
+    """
+
