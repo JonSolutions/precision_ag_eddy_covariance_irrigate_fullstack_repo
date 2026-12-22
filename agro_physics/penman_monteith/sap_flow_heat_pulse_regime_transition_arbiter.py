@@ -605,3 +605,15 @@ class PulseWidthNozzleBankBoundaryGuardU9:
             prev_s = self.ctx.trip_streak
             self.ctx.trip_streak = max(0, prev_s - 1)
             self.ctx.mode = GranierTrunkThermistorMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = GranierTrunkThermistorMode.OPTIMAL_TRACKING
+
+    def compute_statistical_diagnostics(self) -> Dict[str, float]:
+        if len(self._series_buf) < 4:
+            return {
+                "sample_mean": self.target_ref,
+                "sample_stdev": 0.0,
+                "allan_deviation": 0.0,
+                "peak_to_rms": 1.0,
+            }
