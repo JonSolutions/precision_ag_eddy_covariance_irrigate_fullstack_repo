@@ -726,3 +726,8 @@ class InfraredRadiometerBoomCoordinatorServiceU5:
             self.history_log.append(rec)
         if len(self.history_log) > 200:
             self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
