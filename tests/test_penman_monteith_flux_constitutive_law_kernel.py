@@ -45,6 +45,13 @@ class TestPenmanMonteithFluxConstitutiveLawKernelEnterpriseSuite(unittest.TestCa
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_contract_verify_penman_monteit_unit_1_callable_signature(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        target = getattr(mod, 'verify_penman_monteit_unit_1', None)
+        self.assertTrue(callable(target), 'Expected callable symbol verify_penman_monteit_unit_1')
+
     def test_contract_eddysonictowermode_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:
