@@ -601,3 +601,5 @@ class PulseWidthNozzleBankBoundaryGuardU9:
                 self.ctx.mode = GranierTrunkThermistorMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = GranierTrunkThermistorMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
