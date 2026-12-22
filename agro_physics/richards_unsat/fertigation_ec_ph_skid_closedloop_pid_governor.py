@@ -1,2 +1,20 @@
 """
 Author Team: Dryland Agro-Hydrology & Precision VRI Telemetry Cooperative
+Architecture: SPATIAL_HYDROLOGY_DAG // Solver Family: PENMAN_MONTEITH_VAN_GENUCHTEN
+Standard: FAO-56-ASABE-S626-ISO11783-2026
+Formulation: VanGenuchtenSoilRetention (scale=2.8500e-01)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
+import os
+import statistics
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
