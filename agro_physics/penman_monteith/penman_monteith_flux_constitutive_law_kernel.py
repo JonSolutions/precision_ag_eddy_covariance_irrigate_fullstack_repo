@@ -768,3 +768,9 @@ def verify_penman_monteit_unit_1() -> Dict[str, Any]:
     }
 
 
+if __name__ == "__main__":
+    out = verify_penman_monteit_unit_1()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
