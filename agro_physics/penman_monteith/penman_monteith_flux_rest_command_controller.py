@@ -530,3 +530,4 @@ class ThermalTimeAccumulatorBoundaryGuardU13:
             "tangent_stiffness_det": round(stiffness_tangent, 7),
             "attenuation_factor": round(attenuation, 7),
         }
+
