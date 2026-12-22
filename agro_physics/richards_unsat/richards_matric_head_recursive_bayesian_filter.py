@@ -14,3 +14,11 @@ import math
 import os
 import statistics
 import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+LOG = logging.getLogger("precision_ag.richards_matri")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
+FORMULA_PRIMARY_SCALE: float = 2.85000000e-01
+FORMULA_SECONDARY_SCALE: float = 2.20000000e-01
