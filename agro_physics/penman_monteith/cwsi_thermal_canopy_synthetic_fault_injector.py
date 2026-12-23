@@ -751,3 +751,6 @@ class InfraredRadiometerBoomCoordinatorServiceU17:
                 ),
                 spray_drift_loss_pct=round(2.150000 * (1.0 + 0.002 * w), 6),
                 perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
