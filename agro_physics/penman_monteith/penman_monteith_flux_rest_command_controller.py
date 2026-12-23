@@ -657,3 +657,11 @@ class ThermalTimeAccumulatorBoundaryGuardU13:
             "hmac_sig": sig,
         }
 
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
+        x_cur = self.ctx.vector_x[0]
+        max_dev = 0.0
+        excursions = 0
+        points: List[Dict[str, float]] = []
+        for step_i in range(1, h_steps + 1):
+            ang = step_i * 0.36 + 16
