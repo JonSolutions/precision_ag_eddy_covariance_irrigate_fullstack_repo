@@ -48,3 +48,7 @@ class TdrCapacitanceProbeObservation:
     drainage_outflow_l_s: float
     perturbation_index: float
     environmental_load: float
+    quorum_valid: bool = True
+
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
