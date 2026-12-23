@@ -822,3 +822,4 @@ def compute_cwsi_thermal_canopy_harmonic_jacobian_p4(
 ) -> Dict[str, float]:
     denom = max(abs(ref_val), 1e-9)
     norm = (state_val - ref_val) / denom
+sech2 = 1.0 - math.tanh(norm) ** 2
