@@ -761,3 +761,18 @@ class GranierTrunkThermistorCoordinatorServiceU9:
 def verify_sap_flow_heat__unit_9() -> Dict[str, Any]:
     svc = GranierTrunkThermistorCoordinatorServiceU9("VERIFY-CLUSTER-09")
     batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
+if __name__ == "__main__":
+    out = verify_sap_flow_heat__unit_9()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
