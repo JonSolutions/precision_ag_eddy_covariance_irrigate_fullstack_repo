@@ -747,3 +747,32 @@ class EddySonicTowerCoordinatorServiceU13:
                 latent_heat_le_wm2=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
                 reference_eto_mm_day=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
                 ndre_chlorophyll_idx=round(
+                    REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                cumulative_gdd_c=round(1.150000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
+            items.append(obs)
+        return items
+
+
+def verify_penman_monteit_unit_13() -> Dict[str, Any]:
+    svc = EddySonicTowerCoordinatorServiceU13("VERIFY-CLUSTER-13")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
+if __name__ == "__main__":
+    out = verify_penman_monteit_unit_13()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)

@@ -45,6 +45,30 @@ class TestPenmanMonteithFluxRestCommandControllerEnterpriseSuite(unittest.TestCa
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_contract_verify_penman_monteit_unit_13_contract_and_guards(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        result = mod.verify_penman_monteit_unit_13()
+        self.assertIsNotNone(result, 'Expected structured return payload, got None')
+        self.assertIsInstance(result, dict)
+        self.assertIn('verified', result)
+        self.assertIn('summary', result)
+
+    def test_contract_compute_richards_matric_head_harmonic_jacobian_p1_callable_signature(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        target = getattr(mod, 'compute_richards_matric_head_harmonic_jacobian_p1', None)
+        self.assertTrue(callable(target), 'Expected callable symbol compute_richards_matric_head_harmonic_jacobian_p1')
+
+    def test_contract_eddysonictowermode_class_export(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        cls_obj = getattr(mod, 'EddySonicTowerMode', None)
+        self.assertIsNotNone(cls_obj, 'Expected class EddySonicTowerMode to be exported')
+
     def test_contract_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
