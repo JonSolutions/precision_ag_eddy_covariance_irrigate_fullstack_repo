@@ -34,3 +34,9 @@ class TdrCapacitanceProbeMode(str, Enum):
     OPTIMAL_TRACKING = "OPTIMAL_TRACKING"
     TRANSIENT_SUPPRESSION = "TRANSIENT_SUPPRESSION"
     FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
+    PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
+
+
+@dataclass(frozen=True)
+class TdrCapacitanceProbeObservation:
+    obs_id: str
