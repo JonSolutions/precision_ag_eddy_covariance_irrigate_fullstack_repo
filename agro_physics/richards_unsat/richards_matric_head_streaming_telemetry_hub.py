@@ -52,3 +52,17 @@ class TdrCapacitanceProbeObservation:
 
     def verify_integrity(self) -> Tuple[bool, List[str]]:
         issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.matric_suction_kpa):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.volumetric_theta_m3_m3):
+            issues.append("non_finite_primary_channels")
+        if not math.isfinite(self.canopy_minus_air_c):
+            issues.append("non_finite_cpl")
+        if not math.isfinite(self.drainage_outflow_l_s):
+            issues.append("non_finite_coupled_channels")
+        if self.perturbation_index < 0.0 or self.perturbation_index > 1.0:
+            issues.append("perturbation_index_out_of_range")
+        if self.environmental_load <= 0.0:
+            issues.append("environmental_load_non_positive")
