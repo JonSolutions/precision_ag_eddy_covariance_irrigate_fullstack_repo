@@ -689,3 +689,8 @@ class ThermalTimeAccumulatorBoundaryGuardU13:
 class EddySonicTowerCoordinatorServiceU13:
     """
     Coordinates EddySonicTower under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
+        self.unit_primary = EddySonicTowerPrimarySolverU13(f"{cluster_code}-PRI")
