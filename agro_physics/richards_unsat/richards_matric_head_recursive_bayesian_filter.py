@@ -72,3 +72,18 @@ class TdrCapacitanceProbeObservation:
         d1 = abs(self.matric_suction_kpa - REF_SETPOINT_1) / max(abs(REF_SETPOINT_1), 1e-6)
         d2 = abs(self.canopy_minus_air_c - REF_SETPOINT_2) / max(abs(REF_SETPOINT_2), 1e-6)
         blend = 0.64 * d1 + 0.36 * d2
+        return round(blend * (1.0 + 0.22 * self.perturbation_index), 8)
+
+
+@dataclass
+class TdrCapacitanceProbeEstimatorContext:
+    epoch_ms: int
+    vector_x: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 1.0])
+    variance_p: List[float] = field(default_factory=lambda: [1.0, 1.0, 1.0, 0.05])
+    residual_log: List[float] = field(default_factory=list)
+    lyapunov_functional: float = 0.0
+    trip_streak: int = 0
+    mode: TdrCapacitanceProbeMode = TdrCapacitanceProbeMode.STANDBY_IDLE
+
+    def trace_uncertainty(self) -> float:
+        return float(sum(max(v, 1e-12) for v in self.variance_p))
