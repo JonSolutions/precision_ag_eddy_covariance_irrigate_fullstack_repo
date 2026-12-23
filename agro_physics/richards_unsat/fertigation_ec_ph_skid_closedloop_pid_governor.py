@@ -32,3 +32,14 @@ class VenturiInjectorManifoldMode(str, Enum):
     STANDBY_IDLE = "STANDBY_IDLE"
     CALIBRATION_HOLD = "CALIBRATION_HOLD"
     OPTIMAL_TRACKING = "OPTIMAL_TRACKING"
+    TRANSIENT_SUPPRESSION = "TRANSIENT_SUPPRESSION"
+    FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
+    PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
+
+
+@dataclass(frozen=True)
+class VenturiInjectorManifoldObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    electrical_cond_ds_m: float
