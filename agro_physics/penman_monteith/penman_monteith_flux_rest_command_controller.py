@@ -713,3 +713,37 @@ class EddySonicTowerCoordinatorServiceU13:
             cmd = self.unit_primary.compute_feedback_command()
             if out_1.get("mode") == "PROTECTIVE_TRIP":
                 trips += 1
+            rec = {
+                "obs_id": obs.obs_id,
+                "epoch_ms": obs.epoch_ms,
+                "primary": out_1,
+                "coupled": out_2,
+                "boundary": out_3,
+                "constitutive": model_eval,
+                "feedback": cmd,
+            }
+            outputs.append(rec)
+            self.history_log.append(rec)
+        if len(self.history_log) > 200:
+            self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
+        for i in range(max(1, min(n, 48))):
+            w = math.sin(i * 0.42)
+            obs = EddySonicTowerObservation(
+                obs_id=f"PRECIS-OBS-{i:04d}",
+                station_id=self.cluster_code,
+                epoch_ms=t0 + i * 20,
+                latent_heat_le_wm2=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
+                reference_eto_mm_day=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
+                ndre_chlorophyll_idx=round(
