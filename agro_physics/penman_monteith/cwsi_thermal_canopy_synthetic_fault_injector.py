@@ -767,3 +767,8 @@ def verify_cwsi_thermal_c_unit_17() -> Dict[str, Any]:
         "summary": res,
     }
 
+
+if __name__ == "__main__":
+    out = verify_cwsi_thermal_c_unit_17()
+    LOG.info("Verification complete: %s", out["verified"])
+
