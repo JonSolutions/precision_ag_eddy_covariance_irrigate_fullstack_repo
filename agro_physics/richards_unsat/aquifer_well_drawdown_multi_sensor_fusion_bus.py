@@ -110,3 +110,6 @@ class SubmersibleTurbineWellPrimarySolverU10:
             variance_p=[0.350000, 0.175000, 0.280000, 0.02],
         )
         self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
