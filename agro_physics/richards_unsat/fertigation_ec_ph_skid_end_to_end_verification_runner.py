@@ -75,3 +75,50 @@ class VenturiInjectorManifoldObservation:
         return round(blend * (1.0 + 0.22 * self.perturbation_index), 8)
 
 
+@dataclass
+class VenturiInjectorManifoldEstimatorContext:
+    epoch_ms: int
+    vector_x: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 1.0])
+    variance_p: List[float] = field(default_factory=lambda: [1.0, 1.0, 1.0, 0.05])
+    residual_log: List[float] = field(default_factory=list)
+    lyapunov_functional: float = 0.0
+    trip_streak: int = 0
+    mode: VenturiInjectorManifoldMode = VenturiInjectorManifoldMode.STANDBY_IDLE
+
+    def trace_uncertainty(self) -> float:
+        return float(sum(max(v, 1e-12) for v in self.variance_p))
+
+    def anisotropy_ratio(self) -> float:
+        pos = [max(v, 1e-12) for v in self.variance_p]
+        return float(max(pos) / min(pos))
+
+class VenturiInjectorManifoldPrimarySolverU18:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for VenturiInjectorManifold (PrimarySolver).
+    Governing Equation: VanGenuchtenSoilRetention
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 1.850000
+        self.band_tol: float = 0.030000
+        self.ctx = VenturiInjectorManifoldEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[1.850000, 0.0, 0.222000, 1.0],
+            variance_p=[0.030000, 0.015000, 0.024000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: VenturiInjectorManifoldObservation) -> Dict[str, float]:
+        u_pri = float(obs.electrical_cond_ds_m)
+        u_sec = float(obs.nitrate_ppm_n)
+        u_cpl = float(obs.transpiration_l_tree_d)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
