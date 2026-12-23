@@ -74,3 +74,4 @@ class VenturiInjectorManifoldObservation:
         blend = 0.64 * d1 + 0.36 * d2
         return round(blend * (1.0 + 0.22 * self.perturbation_index), 8)
 
+
