@@ -40,3 +40,11 @@ class TdrCapacitanceProbeMode(str, Enum):
 @dataclass(frozen=True)
 class TdrCapacitanceProbeObservation:
     obs_id: str
+    station_id: str
+    epoch_ms: int
+    matric_suction_kpa: float
+    volumetric_theta_m3_m3: float
+    canopy_minus_air_c: float
+    drainage_outflow_l_s: float
+    perturbation_index: float
+    environmental_load: float
