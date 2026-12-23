@@ -60,3 +60,22 @@ class SubmersibleTurbineWellObservation:
             issues.append("non_finite_primary_channels")
         if not math.isfinite(self.latent_heat_le_wm2):
             issues.append("non_finite_cpl")
+        if not math.isfinite(self.ndre_chlorophyll_idx):
+            issues.append("non_finite_coupled_channels")
+        if self.perturbation_index < 0.0 or self.perturbation_index > 1.0:
+            issues.append("perturbation_index_out_of_range")
+        if self.environmental_load <= 0.0:
+            issues.append("environmental_load_non_positive")
+        return (len(issues) == 0, issues)
+
+    def composite_drift_metric(self) -> float:
+        d1 = abs(self.dynamic_water_level_m - REF_SETPOINT_1) / max(abs(REF_SETPOINT_1), 1e-6)
+        d2 = abs(self.latent_heat_le_wm2 - REF_SETPOINT_2) / max(abs(REF_SETPOINT_2), 1e-6)
+        blend = 0.64 * d1 + 0.36 * d2
+        return round(blend * (1.0 + 0.22 * self.perturbation_index), 8)
+
+
+@dataclass
+class SubmersibleTurbineWellEstimatorContext:
+    epoch_ms: int
+    vector_x: List[float] = field(default_factory=lambda: [0.0, 0.0, 0.0, 1.0])
