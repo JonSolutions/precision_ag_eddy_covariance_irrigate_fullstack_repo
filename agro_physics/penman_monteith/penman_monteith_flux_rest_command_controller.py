@@ -699,3 +699,17 @@ class EddySonicTowerCoordinatorServiceU13:
         )
         self.unit_boundary = (
             ThermalTimeAccumulatorBoundaryGuardU13(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
+
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
+        trips = 0
+        for obs in batch:
+            out_1 = self.unit_primary.assimilate_observation(obs)
+            out_2 = self.unit_coupled.assimilate_observation(obs)
+            out_3 = self.unit_boundary.assimilate_observation(obs)
+            model_eval = self.unit_primary.evaluate_constitutive_model(obs)
+            cmd = self.unit_primary.compute_feedback_command()
+            if out_1.get("mode") == "PROTECTIVE_TRIP":
+                trips += 1
