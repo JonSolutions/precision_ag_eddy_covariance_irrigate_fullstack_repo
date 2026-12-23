@@ -70,3 +70,5 @@ class VenturiInjectorManifoldObservation:
 
     def composite_drift_metric(self) -> float:
         d1 = abs(self.electrical_cond_ds_m - REF_SETPOINT_1) / max(abs(REF_SETPOINT_1), 1e-6)
+        d2 = abs(self.transpiration_l_tree_d - REF_SETPOINT_2) / max(abs(REF_SETPOINT_2), 1e-6)
+        blend = 0.64 * d1 + 0.36 * d2
