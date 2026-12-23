@@ -669,3 +669,23 @@ class ThermalTimeAccumulatorBoundaryGuardU13:
             pred_v = x_cur + osc
             dev = abs(pred_v - self.target_ref)
             max_dev = max(max_dev, dev)
+            if dev > self.band_tol * 2.4:
+                excursions += 1
+            points.append({
+                "step": float(step_i),
+                "projected": round(pred_v, 5),
+                "deviation": round(dev, 5),
+            })
+        reliability = max(0.0, 1.0 - excursions / float(h_steps))
+        return {
+            "station_id": self.station_id,
+            "horizon": h_steps,
+            "max_deviation": round(max_dev, 6),
+            "excursion_steps": excursions,
+            "reliability_score": round(reliability, 5),
+            "preview": points[:5],
+        }
+
+class EddySonicTowerCoordinatorServiceU13:
+    """
+    Coordinates EddySonicTower under SPATIAL_HYDROLOGY_DAG.
