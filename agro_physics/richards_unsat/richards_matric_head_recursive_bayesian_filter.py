@@ -40,3 +40,4 @@ class TdrCapacitanceProbeMode(str, Enum):
 @dataclass(frozen=True)
 class TdrCapacitanceProbeObservation:
     obs_id: str
+    station_id: str
