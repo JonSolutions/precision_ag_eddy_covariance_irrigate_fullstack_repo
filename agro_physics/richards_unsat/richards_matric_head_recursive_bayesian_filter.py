@@ -22,3 +22,7 @@ LOG = logging.getLogger("precision_ag.richards_matri")
 HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
 FORMULA_PRIMARY_SCALE: float = 2.85000000e-01
 FORMULA_SECONDARY_SCALE: float = 2.20000000e-01
+REF_SETPOINT_1: float = 0.280000
+REF_BAND_1: float = 0.006000
+REF_SETPOINT_2: float = 0.220000
+REF_BAND_2: float = 0.008000
