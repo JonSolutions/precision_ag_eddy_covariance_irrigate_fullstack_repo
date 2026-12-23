@@ -754,3 +754,16 @@ class InfraredRadiometerBoomCoordinatorServiceU17:
                 environmental_load=round(1.0 + 0.03 * abs(w), 5),
                 quorum_valid=True,
             )
+            items.append(obs)
+        return items
+
+
+def verify_cwsi_thermal_c_unit_17() -> Dict[str, Any]:
+    svc = InfraredRadiometerBoomCoordinatorServiceU17("VERIFY-CLUSTER-17")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
