@@ -43,3 +43,10 @@ class VenturiInjectorManifoldObservation:
     station_id: str
     epoch_ms: int
     electrical_cond_ds_m: float
+    nitrate_ppm_n: float
+    transpiration_l_tree_d: float
+    sar_sodium_adsorption: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
