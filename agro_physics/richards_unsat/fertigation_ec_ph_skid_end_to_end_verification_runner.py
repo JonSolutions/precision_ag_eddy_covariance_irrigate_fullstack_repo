@@ -133,3 +133,20 @@ class VenturiInjectorManifoldPrimarySolverU18:
             "constitutive_potential": round(potential_energy, 7),
             "tangent_stiffness_det": round(stiffness_tangent, 7),
             "attenuation_factor": round(attenuation, 7),
+        }
+
+    def assimilate_observation(self, obs: VenturiInjectorManifoldObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = VenturiInjectorManifoldMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
+        x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
+        f_x0 = x0 + self.step_dt * x1
+        f_x1 = 0.94 * x1 - 0.15 * (x0 - self.target_ref)
+        f_x2 = 0.86 * x2 + 0.14 * obs.transpiration_l_tree_d
