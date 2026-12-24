@@ -906,3 +906,12 @@ def compute_aquifer_well_drawdown_harmonic_jacobian_p9(
         "jacobian_trace": round(jac_trace, 8),
         "eigen_stability_margin": round(eigen_margin, 8),
     }
+
+def compute_wind_drift_evap_loss_harmonic_jacobian_p10(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
+    eigen_margin = jac_trace - 0.85 * abs(norm)
