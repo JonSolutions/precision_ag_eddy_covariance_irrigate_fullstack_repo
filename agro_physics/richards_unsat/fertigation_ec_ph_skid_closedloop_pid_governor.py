@@ -178,3 +178,8 @@ class VenturiInjectorManifoldPrimarySolverU6:
         if len(self._series_buf) > 128:
             self._series_buf.pop(0)
         self._zscore_buf.append(z_score)
+        if len(self._zscore_buf) > 128:
+            self._zscore_buf.pop(0)
+        self.ctx.lyapunov_functional = round(
+            0.90 * self.ctx.lyapunov_functional + 0.10 * z_sq, 8
+        )
