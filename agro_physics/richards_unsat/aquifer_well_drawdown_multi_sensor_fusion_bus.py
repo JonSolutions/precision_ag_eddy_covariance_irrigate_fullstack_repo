@@ -310,3 +310,7 @@ class EddySonicTowerCoupledEstimatorU10:
         self._series_buf: List[float] = []
         self._zscore_buf: List[float] = []
         self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: SubmersibleTurbineWellObservation) -> Dict[str, float]:
+        u_pri = float(obs.dynamic_water_level_m)
+        u_sec = float(obs.specific_capacity_l_s_m)
