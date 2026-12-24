@@ -308,3 +308,5 @@ class EddySonicTowerCoupledEstimatorU10:
             variance_p=[0.120000, 0.060000, 0.096000, 0.02],
         )
         self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
