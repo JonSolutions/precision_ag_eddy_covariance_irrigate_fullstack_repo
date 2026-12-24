@@ -103,3 +103,4 @@ class TdrCapacitanceProbePrimarySolverU14:
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
         self.target_ref: float = 0.280000
+        self.band_tol: float = 0.006000
