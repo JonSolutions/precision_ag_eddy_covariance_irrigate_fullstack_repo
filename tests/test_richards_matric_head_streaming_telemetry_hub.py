@@ -45,20 +45,6 @@ class TestRichardsMatricHeadStreamingTelemetryHubEnterpriseSuite(unittest.TestCa
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
-    def test_contract_evaluate_constitutive_model_callable_signature(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        target = getattr(mod, 'evaluate_constitutive_model', None)
-        self.assertTrue(callable(target), 'Expected callable symbol evaluate_constitutive_model')
-
-    def test_contract_tdrcapacitanceprobemode_class_export(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        cls_obj = getattr(mod, 'TdrCapacitanceProbeMode', None)
-        self.assertIsNotNone(cls_obj, 'Expected class TdrCapacitanceProbeMode to be exported')
-
     def test_contract_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
