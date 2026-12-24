@@ -296,3 +296,5 @@ class InfraredRadiometerBoomCoupledEstimatorU2:
     Governing Equation: IdsoJacksonCWSIIndex
     """
 
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
