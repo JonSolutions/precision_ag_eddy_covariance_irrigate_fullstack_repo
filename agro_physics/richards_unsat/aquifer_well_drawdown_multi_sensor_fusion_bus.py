@@ -134,3 +134,14 @@ class SubmersibleTurbineWellPrimarySolverU10:
             "tangent_stiffness_det": round(stiffness_tangent, 7),
             "attenuation_factor": round(attenuation, 7),
         }
+
+    def assimilate_observation(self, obs: SubmersibleTurbineWellObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = SubmersibleTurbineWellMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
