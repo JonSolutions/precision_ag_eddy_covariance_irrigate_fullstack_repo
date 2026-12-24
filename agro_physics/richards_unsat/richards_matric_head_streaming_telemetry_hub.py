@@ -220,3 +220,8 @@ class TdrCapacitanceProbePrimarySolverU14:
                 "sample_stdev": 0.0,
                 "allan_deviation": 0.0,
                 "peak_to_rms": 1.0,
+            }
+        mu = statistics.fmean(self._series_buf)
+        sd = statistics.pstdev(self._series_buf)
+        deltas = [
+            self._series_buf[i] - self._series_buf[i - 1]
