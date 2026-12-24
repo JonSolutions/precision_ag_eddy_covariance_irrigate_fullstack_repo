@@ -97,3 +97,10 @@ class TdrCapacitanceProbePrimarySolverU2:
     PENMAN_MONTEITH_VAN_GENUCHTEN implementation for TdrCapacitanceProbe (PrimarySolver).
     Governing Equation: VanGenuchtenSoilRetention
     """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 0.280000
+        self.band_tol: float = 0.006000
