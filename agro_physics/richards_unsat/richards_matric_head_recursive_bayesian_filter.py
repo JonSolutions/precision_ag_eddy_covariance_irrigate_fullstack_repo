@@ -395,3 +395,17 @@ class InfraredRadiometerBoomCoupledEstimatorU2:
             "mode": self.ctx.mode.value,
             "seq": self._step_seq,
         }
+
+    def _update_operating_mode(self, z_score: float, quorum_ok: bool) -> None:
+        if not quorum_ok or z_score > 5.8:
+            self.ctx.trip_streak += 1
+            if self.ctx.trip_streak >= 3:
+                self.ctx.mode = TdrCapacitanceProbeMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = TdrCapacitanceProbeMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = TdrCapacitanceProbeMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
