@@ -308,3 +308,12 @@ class GranierTrunkThermistorCoupledEstimatorU6:
             variance_p=[4.200000, 2.100000, 3.360000, 0.02],
         )
         self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: VenturiInjectorManifoldObservation) -> Dict[str, float]:
+        u_pri = float(obs.electrical_cond_ds_m)
+        u_sec = float(obs.nitrate_ppm_n)
+        u_cpl = float(obs.transpiration_l_tree_d)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
