@@ -407,3 +407,4 @@ class GranierTrunkThermistorCoupledEstimatorU18:
             prev_s = self.ctx.trip_streak
             self.ctx.trip_streak = max(0, prev_s - 1)
             self.ctx.mode = VenturiInjectorManifoldMode.TRANSIENT_SUPPRESSION
+        else:
