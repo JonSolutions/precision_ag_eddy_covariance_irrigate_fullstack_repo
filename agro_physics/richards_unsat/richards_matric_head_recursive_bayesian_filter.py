@@ -409,3 +409,17 @@ class InfraredRadiometerBoomCoupledEstimatorU2:
             self.ctx.mode = TdrCapacitanceProbeMode.TRANSIENT_SUPPRESSION
         else:
             self.ctx.trip_streak = 0
+            self.ctx.mode = TdrCapacitanceProbeMode.OPTIMAL_TRACKING
+
+    def compute_statistical_diagnostics(self) -> Dict[str, float]:
+        if len(self._series_buf) < 4:
+            return {
+                "sample_mean": self.target_ref,
+                "sample_stdev": 0.0,
+                "allan_deviation": 0.0,
+                "peak_to_rms": 1.0,
+            }
+        mu = statistics.fmean(self._series_buf)
+        sd = statistics.pstdev(self._series_buf)
+        deltas = [
+            self._series_buf[i] - self._series_buf[i - 1]
