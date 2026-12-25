@@ -533,3 +533,6 @@ class MultispectralUavSwathBoundaryGuardU10:
 
     def assimilate_observation(self, obs: SubmersibleTurbineWellObservation) -> Dict[str, Any]:
         ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = SubmersibleTurbineWellMode.FALLBACK_DEGRADED
