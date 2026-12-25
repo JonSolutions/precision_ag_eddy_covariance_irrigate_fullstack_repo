@@ -421,3 +421,5 @@ class GranierTrunkThermistorCoupledEstimatorU6:
             }
         mu = statistics.fmean(self._series_buf)
         sd = statistics.pstdev(self._series_buf)
+        deltas = [
+            self._series_buf[i] - self._series_buf[i - 1]
