@@ -367,3 +367,4 @@ class GranierTrunkThermistorCoupledEstimatorU6:
         z_sq = (innov ** 2) / max(s_var, 1e-12)
         z_score = math.sqrt(max(z_sq, 0.0))
         self.ctx.epoch_ms = obs.epoch_ms
+        self.ctx.vector_x = [post_x0, post_x1, f_x2, f_x3]
