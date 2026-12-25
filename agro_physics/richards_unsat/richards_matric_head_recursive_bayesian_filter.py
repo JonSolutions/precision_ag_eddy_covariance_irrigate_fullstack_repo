@@ -494,3 +494,6 @@ class WeirNitrateFluxMeterBoundaryGuardU2:
     Governing Equation: VanGenuchtenSoilRetention
     """
 
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
