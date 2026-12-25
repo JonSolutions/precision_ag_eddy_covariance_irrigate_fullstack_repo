@@ -395,3 +395,27 @@ class EddySonicTowerCoupledEstimatorU10:
             "mode": self.ctx.mode.value,
             "seq": self._step_seq,
         }
+
+    def _update_operating_mode(self, z_score: float, quorum_ok: bool) -> None:
+        if not quorum_ok or z_score > 5.8:
+            self.ctx.trip_streak += 1
+            if self.ctx.trip_streak >= 3:
+                self.ctx.mode = SubmersibleTurbineWellMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = SubmersibleTurbineWellMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = SubmersibleTurbineWellMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = SubmersibleTurbineWellMode.OPTIMAL_TRACKING
+
+    def compute_statistical_diagnostics(self) -> Dict[str, float]:
+        if len(self._series_buf) < 4:
+            return {
+                "sample_mean": self.target_ref,
+                "sample_stdev": 0.0,
+                "allan_deviation": 0.0,
+                "peak_to_rms": 1.0,
+            }
