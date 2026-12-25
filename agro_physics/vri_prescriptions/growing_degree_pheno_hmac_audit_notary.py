@@ -102,3 +102,4 @@ class ThermalTimeAccumulatorPrimarySolverU7:
         self.station_id: str = station_id
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 1.150000
