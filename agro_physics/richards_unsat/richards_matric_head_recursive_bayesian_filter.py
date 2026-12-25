@@ -461,3 +461,5 @@ class InfraredRadiometerBoomCoupledEstimatorU2:
 
     def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
         h_steps = max(4, min(horizon, 96))
+        x_cur = self.ctx.vector_x[0]
+        max_dev = 0.0
