@@ -939,3 +939,5 @@ def compute_salinity_leaching_frac_harmonic_jacobian_p11(
 
 def compute_penman_monteith_flux_harmonic_jacobian_p12(
     state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
