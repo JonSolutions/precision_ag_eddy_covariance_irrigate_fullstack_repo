@@ -511,3 +511,7 @@ class MultispectralUavSwathBoundaryGuardU10:
 
     def evaluate_constitutive_model(self, obs: SubmersibleTurbineWellObservation) -> Dict[str, float]:
         u_pri = float(obs.dynamic_water_level_m)
+        u_sec = float(obs.specific_capacity_l_s_m)
+        u_cpl = float(obs.latent_heat_le_wm2)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
