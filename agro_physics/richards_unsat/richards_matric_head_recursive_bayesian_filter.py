@@ -335,3 +335,13 @@ class InfraredRadiometerBoomCoupledEstimatorU2:
 
     def assimilate_observation(self, obs: TdrCapacitanceProbeObservation) -> Dict[str, Any]:
         ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = TdrCapacitanceProbeMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
+        x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
