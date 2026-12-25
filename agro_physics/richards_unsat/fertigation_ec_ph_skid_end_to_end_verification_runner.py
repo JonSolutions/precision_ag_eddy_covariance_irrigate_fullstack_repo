@@ -290,3 +290,9 @@ class VenturiInjectorManifoldPrimarySolverU18:
             "preview": points[:5],
         }
 
+class GranierTrunkThermistorCoupledEstimatorU18:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for GranierTrunkThermistor (CoupledEstimator).
+    Governing Equation: IdsoJacksonCWSIIndex
+    """
+
