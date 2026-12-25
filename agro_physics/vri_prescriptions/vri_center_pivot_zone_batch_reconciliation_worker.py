@@ -1,2 +1,25 @@
 """
 Author Team: Dryland Agro-Hydrology & Precision VRI Telemetry Cooperative
+Architecture: SPATIAL_HYDROLOGY_DAG // Solver Family: PENMAN_MONTEITH_VAN_GENUCHTEN
+Standard: FAO-56-ASABE-S626-ISO11783-2026
+Formulation: IdsoJacksonCWSIIndex (scale=2.2000e-01)
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import math
+import os
+import statistics
+import time
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+LOG = logging.getLogger("precision_ag.vri_center_piv")
+HMAC_KEY_REF = os.environ.get("DOMAIN_SIGNING_SECRET_REF", "local-dev-key-placeholder")
+FORMULA_PRIMARY_SCALE: float = 2.20000000e-01
+FORMULA_SECONDARY_SCALE: float = 9.25000000e+01
+REF_SETPOINT_1: float = 92.500000
