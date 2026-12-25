@@ -38,3 +38,5 @@ class PulseWidthNozzleBankMode(str, Enum):
 
 
 @dataclass(frozen=True)
+class PulseWidthNozzleBankObservation:
+    obs_id: str
