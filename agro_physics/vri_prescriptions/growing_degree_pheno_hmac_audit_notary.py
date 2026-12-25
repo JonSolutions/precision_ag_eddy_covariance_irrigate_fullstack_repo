@@ -44,3 +44,21 @@ class ThermalTimeAccumulatorObservation:
     epoch_ms: int
     cumulative_gdd_c: float
     crop_coeff_kc_stage: float
+    dynamic_water_level_m: float
+    latent_heat_le_wm2: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.cumulative_gdd_c):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.crop_coeff_kc_stage):
+            issues.append("non_finite_primary_channels")
+        if not math.isfinite(self.dynamic_water_level_m):
+            issues.append("non_finite_cpl")
+        if not math.isfinite(self.latent_heat_le_wm2):
+            issues.append("non_finite_coupled_channels")
