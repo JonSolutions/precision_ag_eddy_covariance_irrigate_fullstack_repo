@@ -289,3 +289,10 @@ class TdrCapacitanceProbePrimarySolverU14:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
+class InfraredRadiometerBoomCoupledEstimatorU14:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for InfraredRadiometerBoom (CoupledEstimator).
+    Governing Equation: IdsoJacksonCWSIIndex
+    """
+
