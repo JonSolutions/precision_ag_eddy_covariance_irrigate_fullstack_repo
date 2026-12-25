@@ -338,3 +338,8 @@ class InfraredRadiometerBoomCoupledEstimatorU14:
         if not ok:
             self.ctx.trip_streak += 1
             self.ctx.mode = TdrCapacitanceProbeMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
