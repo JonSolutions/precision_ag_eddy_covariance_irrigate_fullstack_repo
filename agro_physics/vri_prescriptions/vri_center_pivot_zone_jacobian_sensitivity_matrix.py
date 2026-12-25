@@ -36,3 +36,25 @@ class PulseWidthNozzleBankMode(str, Enum):
     FALLBACK_DEGRADED = "FALLBACK_DEGRADED"
     PROTECTIVE_TRIP = "PROTECTIVE_TRIP"
 
+
+@dataclass(frozen=True)
+class PulseWidthNozzleBankObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    application_depth_mm: float
+    christiansen_cu_pct: float
+    electrical_cond_ds_m: float
+    transpiration_l_tree_d: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
+        if self.epoch_ms <= 0:
+            issues.append("invalid_epoch_ms")
+        if not math.isfinite(self.application_depth_mm):
+            issues.append("non_finite_pri")
+        if not math.isfinite(self.christiansen_cu_pct):
+            issues.append("non_finite_primary_channels")
