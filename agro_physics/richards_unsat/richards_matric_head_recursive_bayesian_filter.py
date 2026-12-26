@@ -688,3 +688,8 @@ class WeirNitrateFluxMeterBoundaryGuardU2:
 
 class TdrCapacitanceProbeCoordinatorServiceU2:
     """
+    Coordinates TdrCapacitanceProbe under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
