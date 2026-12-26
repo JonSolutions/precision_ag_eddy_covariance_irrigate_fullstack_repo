@@ -694,3 +694,10 @@ class SubmersibleTurbineWellCoordinatorServiceU10:
     def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
         self.cluster_code: str = cluster_code
         self.unit_primary = SubmersibleTurbineWellPrimarySolverU10(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            EddySonicTowerCoupledEstimatorU10(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            MultispectralUavSwathBoundaryGuardU10(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
