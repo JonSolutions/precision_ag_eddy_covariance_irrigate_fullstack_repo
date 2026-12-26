@@ -701,3 +701,4 @@ class SubmersibleTurbineWellCoordinatorServiceU10:
             MultispectralUavSwathBoundaryGuardU10(f"{cluster_code}-BND")
         )
         self.history_log: List[Dict[str, Any]] = []
+
