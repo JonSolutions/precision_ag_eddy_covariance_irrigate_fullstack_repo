@@ -561,3 +561,5 @@ class WeirNitrateFluxMeterBoundaryGuardU14:
         post_x0 = f_x0 + g0 * innov
         post_x1 = f_x1 + g1 * innov
         post_p0 = max((1.0 - g0) * f_p0, 1e-12)
+        post_p1 = max((1.0 - 0.24 * g1) * f_p1, 1e-12)
+        z_sq = (innov ** 2) / max(s_var, 1e-12)
