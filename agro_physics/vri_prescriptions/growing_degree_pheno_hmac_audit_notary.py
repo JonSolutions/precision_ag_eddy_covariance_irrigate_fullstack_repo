@@ -103,3 +103,29 @@ class ThermalTimeAccumulatorPrimarySolverU7:
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
         self.target_ref: float = 1.150000
+        self.band_tol: float = 0.015000
+        self.ctx = ThermalTimeAccumulatorEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[1.150000, 0.0, 0.138000, 1.0],
+            variance_p=[0.015000, 0.007500, 0.012000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: ThermalTimeAccumulatorObservation) -> Dict[str, float]:
+        u_pri = float(obs.cumulative_gdd_c)
+        u_sec = float(obs.crop_coeff_kc_stage)
+        u_cpl = float(obs.dynamic_water_level_m)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
+        )
+        stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
+        attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
+        return {
+            "scaled_primary_deviation": round(scaled_p, 7),
