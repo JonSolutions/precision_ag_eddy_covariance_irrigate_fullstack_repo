@@ -96,3 +96,16 @@ class PulseWidthNozzleBankPrimarySolverU3:
     """
     PENMAN_MONTEITH_VAN_GENUCHTEN implementation for PulseWidthNozzleBank (PrimarySolver).
     Governing Equation: IdsoJacksonCWSIIndex
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 92.500000
+        self.band_tol: float = 0.450000
+        self.ctx = PulseWidthNozzleBankEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[92.500000, 0.0, 11.100000, 1.0],
+            variance_p=[0.450000, 0.225000, 0.360000, 0.02],
+        )
