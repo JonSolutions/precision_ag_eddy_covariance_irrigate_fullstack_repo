@@ -647,3 +647,28 @@ class MultispectralUavSwathBoundaryGuardU10:
             msg.encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()[:24]
+        return {
+            "station_id": self.station_id,
+            "setpoint": round(sp, 5),
+            "error": round(err, 6),
+            "actuation": round(cmd, 6),
+            "clamped": abs(raw_cmd) > cap,
+            "mode": self.ctx.mode.value,
+            "hmac_sig": sig,
+        }
+
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
+        x_cur = self.ctx.vector_x[0]
+        max_dev = 0.0
+        excursions = 0
+        points: List[Dict[str, float]] = []
+        for step_i in range(1, h_steps + 1):
+            ang = step_i * 0.36 + 13
+            osc = math.sin(ang) * self.band_tol * 1.35 + 0.3 * math.cos(ang * 2.1) * self.band_tol
+            pred_v = x_cur + osc
+            dev = abs(pred_v - self.target_ref)
+            max_dev = max(max_dev, dev)
+            if dev > self.band_tol * 2.4:
+                excursions += 1
+            points.append({
