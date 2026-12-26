@@ -566,3 +566,13 @@ class WeirNitrateFluxMeterBoundaryGuardU2:
         z_score = math.sqrt(max(z_sq, 0.0))
         self.ctx.epoch_ms = obs.epoch_ms
         self.ctx.vector_x = [post_x0, post_x1, f_x2, f_x3]
+        self.ctx.variance_p = [post_p0, post_p1, f_p2, f_p3]
+        self.ctx.residual_log.append(round(innov, 7))
+        if len(self.ctx.residual_log) > 128:
+            self.ctx.residual_log.pop(0)
+        self._series_buf.append(y_meas)
+        if len(self._series_buf) > 128:
+            self._series_buf.pop(0)
+        self._zscore_buf.append(z_score)
+        if len(self._zscore_buf) > 128:
+            self._zscore_buf.pop(0)
