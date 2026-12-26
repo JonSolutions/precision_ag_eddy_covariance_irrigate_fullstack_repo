@@ -510,3 +510,29 @@ class RootZoneOsmoticBalanceBoundaryGuardU18:
         self._step_seq: int = 0
 
     def evaluate_constitutive_model(self, obs: VenturiInjectorManifoldObservation) -> Dict[str, float]:
+        u_pri = float(obs.electrical_cond_ds_m)
+        u_sec = float(obs.nitrate_ppm_n)
+        u_cpl = float(obs.transpiration_l_tree_d)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
+        response_nl = math.tanh(0.35 * scaled_p) * math.cos(0.15 * scaled_s)
+        potential_energy = (
+            0.5 * (u_pri - self.target_ref) ** 2
+            + 0.22 * u_cpl * response_nl
+            + 1e-4 * (u_sec ** 2)
+        )
+        stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
+        attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
+        return {
+            "scaled_primary_deviation": round(scaled_p, 7),
+            "nonlinear_transfer": round(response_nl, 7),
+            "constitutive_potential": round(potential_energy, 7),
+            "tangent_stiffness_det": round(stiffness_tangent, 7),
+            "attenuation_factor": round(attenuation, 7),
+        }
+
+    def assimilate_observation(self, obs: VenturiInjectorManifoldObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = VenturiInjectorManifoldMode.FALLBACK_DEGRADED
