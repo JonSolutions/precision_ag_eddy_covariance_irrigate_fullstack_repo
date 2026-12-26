@@ -109,3 +109,6 @@ class PulseWidthNozzleBankPrimarySolverU3:
             vector_x=[92.500000, 0.0, 11.100000, 1.0],
             variance_p=[0.450000, 0.225000, 0.360000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
