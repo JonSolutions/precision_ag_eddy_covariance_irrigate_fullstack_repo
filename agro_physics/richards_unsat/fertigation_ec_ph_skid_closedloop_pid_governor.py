@@ -523,3 +523,10 @@ class RootZoneOsmoticBalanceBoundaryGuardU6:
         )
         stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
         attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
+        return {
+            "scaled_primary_deviation": round(scaled_p, 7),
+            "nonlinear_transfer": round(response_nl, 7),
+            "constitutive_potential": round(potential_energy, 7),
+            "tangent_stiffness_det": round(stiffness_tangent, 7),
+            "attenuation_factor": round(attenuation, 7),
+        }
