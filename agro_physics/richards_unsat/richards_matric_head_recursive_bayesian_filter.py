@@ -711,3 +711,5 @@ class TdrCapacitanceProbeCoordinatorServiceU2:
             out_3 = self.unit_boundary.assimilate_observation(obs)
             model_eval = self.unit_primary.evaluate_constitutive_model(obs)
             cmd = self.unit_primary.compute_feedback_command()
+            if out_1.get("mode") == "PROTECTIVE_TRIP":
+                trips += 1
