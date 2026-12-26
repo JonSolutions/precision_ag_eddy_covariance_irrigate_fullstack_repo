@@ -757,3 +757,7 @@ class SubmersibleTurbineWellCoordinatorServiceU10:
             items.append(obs)
         return items
 
+
+def verify_aquifer_well_d_unit_10() -> Dict[str, Any]:
+    svc = SubmersibleTurbineWellCoordinatorServiceU10("VERIFY-CLUSTER-10")
+    batch = svc.synthesize_test_observations(14)
