@@ -408,3 +408,44 @@ class GranierTrunkThermistorCoupledEstimatorU18:
             self.ctx.trip_streak = max(0, prev_s - 1)
             self.ctx.mode = VenturiInjectorManifoldMode.TRANSIENT_SUPPRESSION
         else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = VenturiInjectorManifoldMode.OPTIMAL_TRACKING
+
+    def compute_statistical_diagnostics(self) -> Dict[str, float]:
+        if len(self._series_buf) < 4:
+            return {
+                "sample_mean": self.target_ref,
+                "sample_stdev": 0.0,
+                "allan_deviation": 0.0,
+                "peak_to_rms": 1.0,
+            }
+        mu = statistics.fmean(self._series_buf)
+        sd = statistics.pstdev(self._series_buf)
+        deltas = [
+            self._series_buf[i] - self._series_buf[i - 1]
+            for i in range(1, len(self._series_buf))
+        ]
+        allan = math.sqrt(sum(d * d for d in deltas) / max(2.0 * len(deltas), 1.0))
+        pk = max(abs(x) for x in self._series_buf)
+        rms = math.sqrt(sum(x * x for x in self._series_buf) / len(self._series_buf))
+        return {
+            "sample_mean": round(mu, 6),
+            "sample_stdev": round(sd, 6),
+            "allan_deviation": round(allan, 7),
+            "peak_to_rms": round(pk / max(rms, 1e-9), 5),
+        }
+
+    def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
+        sp = setpoint_override if setpoint_override > -1e8 else self.target_ref
+        err = sp - self.ctx.vector_x[0]
+        rate = self.ctx.vector_x[1]
+        int_err = sum(self.ctx.residual_log[-16:]) * 0.035
+        raw_cmd = 1.28 * self.alpha_gain * err - 0.24 * self.alpha_gain * rate + int_err
+        cap = abs(self.target_ref) * 0.42 + 10.0
+        cmd = max(-cap, min(cap, raw_cmd))
+        msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
+        sig = hmac.new(
+            HMAC_KEY_REF.encode("utf-8"),
+            msg.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
