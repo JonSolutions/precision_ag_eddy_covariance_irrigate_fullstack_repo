@@ -449,3 +449,13 @@ class GranierTrunkThermistorCoupledEstimatorU18:
             msg.encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()[:24]
+        return {
+            "station_id": self.station_id,
+            "setpoint": round(sp, 5),
+            "error": round(err, 6),
+            "actuation": round(cmd, 6),
+            "clamped": abs(raw_cmd) > cap,
+            "mode": self.ctx.mode.value,
+            "hmac_sig": sig,
+        }
+
