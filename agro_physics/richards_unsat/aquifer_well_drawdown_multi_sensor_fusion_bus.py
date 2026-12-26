@@ -693,3 +693,4 @@ class SubmersibleTurbineWellCoordinatorServiceU10:
 
     def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
         self.cluster_code: str = cluster_code
+        self.unit_primary = SubmersibleTurbineWellPrimarySolverU10(f"{cluster_code}-PRI")
