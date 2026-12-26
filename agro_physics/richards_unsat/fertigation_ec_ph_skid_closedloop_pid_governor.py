@@ -504,3 +504,4 @@ class RootZoneOsmoticBalanceBoundaryGuardU6:
             epoch_ms=int(time.time() * 1000),
             vector_x=[0.140000, 0.0, 0.016800, 1.0],
             variance_p=[0.003000, 0.001500, 0.002400, 0.02],
+        )
