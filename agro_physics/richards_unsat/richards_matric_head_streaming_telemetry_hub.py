@@ -444,3 +444,8 @@ class InfraredRadiometerBoomCoupledEstimatorU14:
         cap = abs(self.target_ref) * 0.42 + 10.0
         cmd = max(-cap, min(cap, raw_cmd))
         msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
+        sig = hmac.new(
+            HMAC_KEY_REF.encode("utf-8"),
+            msg.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
