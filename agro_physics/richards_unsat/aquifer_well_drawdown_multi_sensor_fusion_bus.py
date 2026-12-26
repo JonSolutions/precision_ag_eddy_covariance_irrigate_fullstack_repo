@@ -599,3 +599,7 @@ class MultispectralUavSwathBoundaryGuardU10:
             self.ctx.trip_streak += 1
             if self.ctx.trip_streak >= 3:
                 self.ctx.mode = SubmersibleTurbineWellMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = SubmersibleTurbineWellMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
