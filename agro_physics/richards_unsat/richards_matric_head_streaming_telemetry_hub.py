@@ -478,3 +478,4 @@ class InfraredRadiometerBoomCoupledEstimatorU14:
                 "projected": round(pred_v, 5),
                 "deviation": round(dev, 5),
             })
+        reliability = max(0.0, 1.0 - excursions / float(h_steps))
