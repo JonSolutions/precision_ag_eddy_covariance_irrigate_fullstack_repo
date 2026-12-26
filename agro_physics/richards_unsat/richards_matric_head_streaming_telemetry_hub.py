@@ -484,3 +484,17 @@ class InfraredRadiometerBoomCoupledEstimatorU14:
             "horizon": h_steps,
             "max_deviation": round(max_dev, 6),
             "excursion_steps": excursions,
+            "reliability_score": round(reliability, 5),
+            "preview": points[:5],
+        }
+
+class WeirNitrateFluxMeterBoundaryGuardU14:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for WeirNitrateFluxMeter (BoundaryGuard).
+    Governing Equation: VanGenuchtenSoilRetention
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
