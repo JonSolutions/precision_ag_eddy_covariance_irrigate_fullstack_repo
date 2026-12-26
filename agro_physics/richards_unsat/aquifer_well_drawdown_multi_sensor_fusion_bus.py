@@ -621,3 +621,7 @@ class MultispectralUavSwathBoundaryGuardU10:
         sd = statistics.pstdev(self._series_buf)
         deltas = [
             self._series_buf[i] - self._series_buf[i - 1]
+            for i in range(1, len(self._series_buf))
+        ]
+        allan = math.sqrt(sum(d * d for d in deltas) / max(2.0 * len(deltas), 1.0))
+        pk = max(abs(x) for x in self._series_buf)
