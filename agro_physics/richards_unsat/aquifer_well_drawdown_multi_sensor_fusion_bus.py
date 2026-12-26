@@ -702,3 +702,5 @@ class SubmersibleTurbineWellCoordinatorServiceU10:
         )
         self.history_log: List[Dict[str, Any]] = []
 
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
