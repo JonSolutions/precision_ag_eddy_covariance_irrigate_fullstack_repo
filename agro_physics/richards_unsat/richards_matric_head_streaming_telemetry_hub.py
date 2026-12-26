@@ -505,3 +505,13 @@ class WeirNitrateFluxMeterBoundaryGuardU14:
             vector_x=[4.200000, 0.0, 0.504000, 1.0],
             variance_p=[0.090000, 0.045000, 0.072000, 0.02],
         )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: TdrCapacitanceProbeObservation) -> Dict[str, float]:
+        u_pri = float(obs.matric_suction_kpa)
+        u_sec = float(obs.volumetric_theta_m3_m3)
+        u_cpl = float(obs.canopy_minus_air_c)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
