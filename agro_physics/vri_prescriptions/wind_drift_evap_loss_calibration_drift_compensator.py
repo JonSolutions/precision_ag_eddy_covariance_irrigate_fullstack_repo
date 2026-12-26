@@ -38,3 +38,8 @@ class AnemometerDropSizerMode(str, Enum):
 
 
 @dataclass(frozen=True)
+class AnemometerDropSizerObservation:
+    obs_id: str
+    station_id: str
+    epoch_ms: int
+    spray_drift_loss_pct: float
