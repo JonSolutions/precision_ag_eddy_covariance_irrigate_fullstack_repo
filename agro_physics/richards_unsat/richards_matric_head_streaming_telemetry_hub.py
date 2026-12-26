@@ -552,3 +552,7 @@ class WeirNitrateFluxMeterBoundaryGuardU14:
         f_p1 = p1 * 0.93 + q_var
         f_p2 = p2 * 0.95 + q_var
         f_p3 = p3 * 0.98 + q_var * 0.1
+        y_meas = float(obs.matric_suction_kpa)
+        r_var = max(self.band_tol * (1.0 + obs.perturbation_index), 1e-6)
+        innov = y_meas - f_x0
+        s_var = f_p0 + r_var
