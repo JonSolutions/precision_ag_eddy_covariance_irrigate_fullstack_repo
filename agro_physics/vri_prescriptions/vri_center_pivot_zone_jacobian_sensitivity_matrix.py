@@ -94,3 +94,5 @@ class PulseWidthNozzleBankEstimatorContext:
 
 class PulseWidthNozzleBankPrimarySolverU3:
     """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for PulseWidthNozzleBank (PrimarySolver).
+    Governing Equation: IdsoJacksonCWSIIndex
