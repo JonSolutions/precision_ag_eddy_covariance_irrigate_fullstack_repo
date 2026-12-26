@@ -465,3 +465,5 @@ class GranierTrunkThermistorCoupledEstimatorU6:
         max_dev = 0.0
         excursions = 0
         points: List[Dict[str, float]] = []
+        for step_i in range(1, h_steps + 1):
+            ang = step_i * 0.36 + 8
