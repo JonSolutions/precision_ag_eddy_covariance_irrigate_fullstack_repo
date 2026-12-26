@@ -530,3 +530,8 @@ class RootZoneOsmoticBalanceBoundaryGuardU6:
             "tangent_stiffness_det": round(stiffness_tangent, 7),
             "attenuation_factor": round(attenuation, 7),
         }
+
+    def assimilate_observation(self, obs: VenturiInjectorManifoldObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
