@@ -498,3 +498,10 @@ class WeirNitrateFluxMeterBoundaryGuardU14:
         self.station_id: str = station_id
         self.step_dt: float = max(step_dt, 1e-5)
         self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 4.200000
+        self.band_tol: float = 0.090000
+        self.ctx = TdrCapacitanceProbeEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[4.200000, 0.0, 0.504000, 1.0],
+            variance_p=[0.090000, 0.045000, 0.072000, 0.02],
+        )
