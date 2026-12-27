@@ -762,3 +762,8 @@ def verify_richards_matri_unit_2() -> Dict[str, Any]:
     svc = TdrCapacitanceProbeCoordinatorServiceU2("VERIFY-CLUSTER-02")
     batch = svc.synthesize_test_observations(14)
     res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
