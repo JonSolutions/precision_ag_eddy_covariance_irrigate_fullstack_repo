@@ -755,3 +755,27 @@ class TdrCapacitanceProbeCoordinatorServiceU14:
                 quorum_valid=True,
             )
             items.append(obs)
+        return items
+
+
+def verify_richards_matri_unit_14() -> Dict[str, Any]:
+    svc = TdrCapacitanceProbeCoordinatorServiceU14("VERIFY-CLUSTER-14")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
+if __name__ == "__main__":
+    out = verify_richards_matri_unit_14()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
+    jac_trace = 1.0 + 0.42 * sech2 / max(stress_factor, 1e-6)
