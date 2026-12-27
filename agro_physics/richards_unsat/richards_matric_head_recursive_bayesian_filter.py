@@ -713,3 +713,6 @@ class TdrCapacitanceProbeCoordinatorServiceU2:
             cmd = self.unit_primary.compute_feedback_command()
             if out_1.get("mode") == "PROTECTIVE_TRIP":
                 trips += 1
+rec = {
+    "obs_id": obs.obs_id,
+    uu"ueupoch_ms": obuu
