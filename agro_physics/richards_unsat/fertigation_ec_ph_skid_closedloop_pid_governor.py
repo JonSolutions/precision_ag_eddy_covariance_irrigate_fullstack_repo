@@ -631,3 +631,7 @@ class RootZoneOsmoticBalanceBoundaryGuardU6:
             "sample_stdev": round(sd, 6),
             "allan_deviation": round(allan, 7),
             "peak_to_rms": round(pk / max(rms, 1e-9), 5),
+        }
+
+    def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
+        sp = setpoint_override if setpoint_override > -1e8 else self.target_ref
