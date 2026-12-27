@@ -686,3 +686,7 @@ class RootZoneOsmoticBalanceBoundaryGuardU6:
             "preview": points[:5],
         }
 
+class VenturiInjectorManifoldCoordinatorServiceU6:
+    """
+    Coordinates VenturiInjectorManifold under SPATIAL_HYDROLOGY_DAG.
+    """
