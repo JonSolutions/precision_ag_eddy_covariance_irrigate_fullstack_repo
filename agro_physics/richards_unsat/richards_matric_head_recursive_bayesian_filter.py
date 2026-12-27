@@ -767,3 +767,13 @@ def verify_richards_matri_unit_2() -> Dict[str, Any]:
         "summary": res,
     }
 
+
+if __name__ == "__main__":
+    out = verify_richards_matri_unit_2()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
