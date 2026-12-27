@@ -734,3 +734,40 @@ class VenturiInjectorManifoldCoordinatorServiceU6:
             "projection": self.unit_primary.project_horizon_envelope(16),
             "latest": outputs[-1] if outputs else None,
         }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
+        for i in range(max(1, min(n, 48))):
+            w = math.sin(i * 0.42)
+            obs = VenturiInjectorManifoldObservation(
+                obs_id=f"PRECIS-OBS-{i:04d}",
+                station_id=self.cluster_code,
+                epoch_ms=t0 + i * 20,
+                electrical_cond_ds_m=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
+                nitrate_ppm_n=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
+                transpiration_l_tree_d=round(
+                    REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                sar_sodium_adsorption=round(0.140000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
+            items.append(obs)
+        return items
+
+
+def verify_fertigation_ec_unit_6() -> Dict[str, Any]:
+    svc = VenturiInjectorManifoldCoordinatorServiceU6("VERIFY-CLUSTER-06")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
+
+if __name__ == "__main__":
+    out = verify_fertigation_ec_unit_6()
+    LOG.info("Verification complete: %s", out["verified"])
