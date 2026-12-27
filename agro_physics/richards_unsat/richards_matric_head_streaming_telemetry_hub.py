@@ -685,3 +685,6 @@ class WeirNitrateFluxMeterBoundaryGuardU14:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
+class TdrCapacitanceProbeCoordinatorServiceU14:
+    """
