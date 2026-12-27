@@ -43,3 +43,12 @@ class AnemometerDropSizerObservation:
     station_id: str
     epoch_ms: int
     spray_drift_loss_pct: float
+    vpd_vapor_deficit_kpa: float
+    matric_suction_kpa: float
+    canopy_minus_air_c: float
+    perturbation_index: float
+    environmental_load: float
+    quorum_valid: bool = True
+
+    def verify_integrity(self) -> Tuple[bool, List[str]]:
+        issues: List[str] = []
