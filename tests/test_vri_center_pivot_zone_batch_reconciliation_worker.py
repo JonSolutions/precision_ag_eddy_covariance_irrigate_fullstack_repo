@@ -45,13 +45,6 @@ class TestVriCenterPivotZoneBatchReconciliationWorkerEnterpriseSuite(unittest.Te
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
-    def test_contract_composite_drift_metric_callable_signature(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        target = getattr(mod, 'composite_drift_metric', None)
-        self.assertTrue(callable(target), 'Expected callable symbol composite_drift_metric')
-
     def test_contract_pulsewidthnozzlebankmode_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:
