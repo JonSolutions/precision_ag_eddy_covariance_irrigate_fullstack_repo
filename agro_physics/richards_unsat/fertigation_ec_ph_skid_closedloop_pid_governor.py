@@ -771,3 +771,7 @@ def verify_fertigation_ec_unit_6() -> Dict[str, Any]:
 if __name__ == "__main__":
     out = verify_fertigation_ec_unit_6()
     LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
