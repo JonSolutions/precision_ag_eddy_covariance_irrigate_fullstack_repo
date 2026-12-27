@@ -635,3 +635,10 @@ class RootZoneOsmoticBalanceBoundaryGuardU6:
 
     def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
         sp = setpoint_override if setpoint_override > -1e8 else self.target_ref
+        err = sp - self.ctx.vector_x[0]
+        rate = self.ctx.vector_x[1]
+        int_err = sum(self.ctx.residual_log[-16:]) * 0.035
+        raw_cmd = 1.28 * self.alpha_gain * err - 0.24 * self.alpha_gain * rate + int_err
+        cap = abs(self.target_ref) * 0.42 + 10.0
+        cmd = max(-cap, min(cap, raw_cmd))
+        msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
