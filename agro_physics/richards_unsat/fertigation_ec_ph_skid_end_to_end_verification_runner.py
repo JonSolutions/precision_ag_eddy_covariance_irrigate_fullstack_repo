@@ -688,3 +688,8 @@ class RootZoneOsmoticBalanceBoundaryGuardU18:
 
 class VenturiInjectorManifoldCoordinatorServiceU18:
     """
+    Coordinates VenturiInjectorManifold under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
