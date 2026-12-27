@@ -693,3 +693,11 @@ class VenturiInjectorManifoldCoordinatorServiceU18:
 
     def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
         self.cluster_code: str = cluster_code
+        self.unit_primary = VenturiInjectorManifoldPrimarySolverU18(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            GranierTrunkThermistorCoupledEstimatorU18(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            RootZoneOsmoticBalanceBoundaryGuardU18(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
