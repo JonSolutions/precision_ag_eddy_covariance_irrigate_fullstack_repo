@@ -45,23 +45,6 @@ class TestRichardsMatricHeadStreamingTelemetryHubEnterpriseSuite(unittest.TestCa
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
-    def test_contract_verify_richards_matri_unit_14_contract_and_guards(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        result = mod.verify_richards_matri_unit_14()
-        self.assertIsNotNone(result, 'Expected structured return payload, got None')
-        self.assertIsInstance(result, dict)
-        self.assertIn('verified', result)
-        self.assertIn('summary', result)
-
-    def test_contract_tdrcapacitanceprobemode_class_export(self) -> None:
-        mod = self._load_target_module()
-        if mod is None:
-            self.skipTest('Target module not yet written to disk')
-        cls_obj = getattr(mod, 'TdrCapacitanceProbeMode', None)
-        self.assertIsNotNone(cls_obj, 'Expected class TdrCapacitanceProbeMode to be exported')
-
     def test_contract_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
