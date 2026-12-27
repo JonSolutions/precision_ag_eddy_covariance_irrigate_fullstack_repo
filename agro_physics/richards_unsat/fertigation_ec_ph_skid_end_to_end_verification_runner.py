@@ -601,3 +601,5 @@ class RootZoneOsmoticBalanceBoundaryGuardU18:
                 self.ctx.mode = VenturiInjectorManifoldMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = VenturiInjectorManifoldMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
