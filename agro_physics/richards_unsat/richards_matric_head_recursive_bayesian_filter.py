@@ -834,3 +834,7 @@ def compute_cwsi_thermal_canopy_harmonic_jacobian_p4(
 
 def compute_fertigation_ec_ph_skid_harmonic_jacobian_p5(
     state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
+    norm = (state_val - ref_val) / denom
+    sech2 = 1.0 - math.tanh(norm) ** 2
