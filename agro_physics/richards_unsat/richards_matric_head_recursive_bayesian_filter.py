@@ -906,3 +906,6 @@ def compute_aquifer_well_drawdown_harmonic_jacobian_p9(
         "jacobian_trace": round(jac_trace, 8),
         "eigen_stability_margin": round(eigen_margin, 8),
     }
+
+def compute_wind_drift_evap_loss_harmonic_jacobian_p10(
+    state_val: float, ref_val: float, stress_factor: float
