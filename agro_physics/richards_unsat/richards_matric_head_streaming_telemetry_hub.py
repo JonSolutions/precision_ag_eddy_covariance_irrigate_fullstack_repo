@@ -802,3 +802,6 @@ def compute_vri_center_pivot_zone_harmonic_jacobian_p2(
         "eigen_stability_margin": round(eigen_margin, 8),
     }
 
+def compute_red_edge_ndre_canopy_harmonic_jacobian_p3(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
