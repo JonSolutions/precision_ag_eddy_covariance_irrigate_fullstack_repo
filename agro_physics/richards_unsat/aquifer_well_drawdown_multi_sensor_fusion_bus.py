@@ -829,3 +829,8 @@ def compute_cwsi_thermal_canopy_harmonic_jacobian_p4(
         "normalized_residual": round(norm, 8),
         "sech2_sensitivity": round(sech2, 8),
         "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
+def compute_fertigation_ec_ph_skid_harmonic_jacobian_p5(
+    state_val: float, ref_val: float, stress_factor: float
