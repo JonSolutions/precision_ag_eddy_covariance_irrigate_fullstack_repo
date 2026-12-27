@@ -734,3 +734,7 @@ class TdrCapacitanceProbeCoordinatorServiceU14:
             "projection": self.unit_primary.project_horizon_envelope(16),
             "latest": outputs[-1] if outputs else None,
         }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
