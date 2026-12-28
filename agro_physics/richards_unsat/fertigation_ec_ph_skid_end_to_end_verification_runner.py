@@ -726,3 +726,15 @@ class VenturiInjectorManifoldCoordinatorServiceU18:
             self.history_log.append(rec)
         if len(self.history_log) > 200:
             self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
