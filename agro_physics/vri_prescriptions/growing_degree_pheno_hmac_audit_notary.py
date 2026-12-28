@@ -180,3 +180,17 @@ class ThermalTimeAccumulatorPrimarySolverU7:
         self._zscore_buf.append(z_score)
         if len(self._zscore_buf) > 128:
             self._zscore_buf.pop(0)
+        self.ctx.lyapunov_functional = round(
+            0.90 * self.ctx.lyapunov_functional + 0.10 * z_sq, 8
+        )
+        self._update_operating_mode(z_score, obs.quorum_valid)
+        self._step_seq += 1
+        return {
+            "status": "ASSIMILATED",
+            "station_id": self.station_id,
+            "posterior_state": round(post_x0, 6),
+            "posterior_rate": round(post_x1, 6),
+            "innovation": round(innov, 6),
+            "kalman_gain": round(g0, 6),
+            "z_score": round(z_score, 5),
+            "uncertainty_trace": round(self.ctx.trace_uncertainty(), 7),
