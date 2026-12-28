@@ -324,3 +324,27 @@ class SubmersibleTurbineWellCoupledEstimatorU7:
             + 1e-4 * (u_sec ** 2)
         )
         stiffness_tangent = 1.0 + self.alpha_gain * (1.0 - math.tanh(0.35 * scaled_p) ** 2)
+        attenuation = 1.0 / (1.0 + obs.perturbation_index * obs.environmental_load)
+        return {
+            "scaled_primary_deviation": round(scaled_p, 7),
+            "nonlinear_transfer": round(response_nl, 7),
+            "constitutive_potential": round(potential_energy, 7),
+            "tangent_stiffness_det": round(stiffness_tangent, 7),
+            "attenuation_factor": round(attenuation, 7),
+        }
+
+    def assimilate_observation(self, obs: ThermalTimeAccumulatorObservation) -> Dict[str, Any]:
+        ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
+            self.ctx.mode = ThermalTimeAccumulatorMode.FALLBACK_DEGRADED
+            return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
+        x0, x1, x2, x3 = self.ctx.vector_x
+        p0, p1, p2, p3 = self.ctx.variance_p
+        f_x0 = x0 + self.step_dt * x1
+        f_x1 = 0.94 * x1 - 0.15 * (x0 - self.target_ref)
+        f_x2 = 0.86 * x2 + 0.14 * obs.dynamic_water_level_m
