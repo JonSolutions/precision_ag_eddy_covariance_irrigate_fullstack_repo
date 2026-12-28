@@ -857,3 +857,8 @@ def compute_growing_degree_pheno_harmonic_jacobian_p6(
     eigen_margin = jac_trace - 0.85 * abs(norm)
     return {
         "normalized_residual": round(norm, 8),
+        "sech2_sensitivity": round(sech2, 8),
+        "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
