@@ -862,3 +862,7 @@ def compute_growing_degree_pheno_harmonic_jacobian_p6(
         "eigen_stability_margin": round(eigen_margin, 8),
     }
 
+def compute_subsurface_tile_drain_harmonic_jacobian_p7(
+    state_val: float, ref_val: float, stress_factor: float
+) -> Dict[str, float]:
+    denom = max(abs(ref_val), 1e-9)
