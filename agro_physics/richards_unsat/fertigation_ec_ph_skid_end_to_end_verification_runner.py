@@ -758,3 +758,12 @@ class VenturiInjectorManifoldCoordinatorServiceU18:
         return items
 
 
+def verify_fertigation_ec_unit_18() -> Dict[str, Any]:
+    svc = VenturiInjectorManifoldCoordinatorServiceU18("VERIFY-CLUSTER-18")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
