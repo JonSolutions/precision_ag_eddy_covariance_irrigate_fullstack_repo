@@ -738,3 +738,10 @@ class VenturiInjectorManifoldCoordinatorServiceU18:
     def synthesize_test_observations(self, n: int = 12) -> List[Any]:
         items: List[Any] = []
         t0 = 1763610000000
+        for i in range(max(1, min(n, 48))):
+            w = math.sin(i * 0.42)
+            obs = VenturiInjectorManifoldObservation(
+                obs_id=f"PRECIS-OBS-{i:04d}",
+                station_id=self.cluster_code,
+                epoch_ms=t0 + i * 20,
+                electrical_cond_ds_m=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
