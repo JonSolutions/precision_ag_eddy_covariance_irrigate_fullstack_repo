@@ -296,3 +296,24 @@ class SubmersibleTurbineWellCoupledEstimatorU7:
     Governing Equation: ChristiansenUniformityCoeff
     """
 
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 48.500000
+        self.band_tol: float = 0.350000
+        self.ctx = ThermalTimeAccumulatorEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[48.500000, 0.0, 5.820000, 1.0],
+            variance_p=[0.350000, 0.175000, 0.280000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: ThermalTimeAccumulatorObservation) -> Dict[str, float]:
+        u_pri = float(obs.cumulative_gdd_c)
+        u_sec = float(obs.crop_coeff_kc_stage)
+        u_cpl = float(obs.dynamic_water_level_m)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
