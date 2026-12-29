@@ -40,3 +40,5 @@ export interface TdrCapacitanceProbeEval {
   readonly activeRegime: TdrCapacitanceProbeOperationalRegime;
   readonly interlockTripped: boolean;
 }
+
+export const NOMINAL_SETPOINT_A_12: number = 0.280000;
