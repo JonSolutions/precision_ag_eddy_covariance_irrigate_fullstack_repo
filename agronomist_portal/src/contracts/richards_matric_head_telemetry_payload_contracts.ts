@@ -35,3 +35,17 @@ export interface EddySonicTowerEval {
   readonly kalmanGain: number;
   readonly mahalanobisDistance: number;
   readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: EddySonicTowerOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_11: number = 6.450000;
+export const NOMINAL_TOLERANCE_A_11: number = 0.120000;
+export const NOMINAL_SETPOINT_B_11: number = 3.850000;
+export const PRIMARY_LAW_COEFF_11: number = 6.45000000e+00;
+export const SECONDARY_LAW_COEFF_11: number = 2.20000000e-01;
+
+export class EddySonicTowerDeterministicSimulatorM11S1 {
+  private readonly nodeId: string;
