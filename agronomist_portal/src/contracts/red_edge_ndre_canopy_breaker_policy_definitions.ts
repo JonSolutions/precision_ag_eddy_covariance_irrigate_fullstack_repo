@@ -1,0 +1,20 @@
+/**
+ * Domain: Eddy-Covariance Evapotranspiration Flux, Richards Soil Matric Solver & V
+ * Module: frontend/richards_matric_head_breaker_policy_definitions_12
+ * Standard: FAO-56-ASABE-S626-ISO11783-2026
+ * Governing Law: VanGenuchtenSoilRetention (coeff=2.8500e-01)
+ */
+
+export type TdrCapacitanceProbeOperationalRegime =
+  | "COLD_STANDBY"
+  | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface TdrCapacitanceProbePacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly matric_suction_kpa: number;
