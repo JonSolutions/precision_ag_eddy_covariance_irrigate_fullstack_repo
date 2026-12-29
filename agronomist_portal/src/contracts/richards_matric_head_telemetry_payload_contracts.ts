@@ -74,3 +74,15 @@ export class EddySonicTowerDeterministicSimulatorM11S1 {
     if (!Number.isFinite(pkt.latent_heat_le_wm2)) return false;
     if (!Number.isFinite(pkt.reference_eto_mm_day)) return false;
     if (!Number.isFinite(pkt.ndre_chlorophyll_idx)) return false;
+    if (!Number.isFinite(pkt.cumulative_gdd_c)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: EddySonicTowerPacket): EddySonicTowerEval {
+    this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
+      this.activeRegime = "DEGRADED_FALLBACK";
+      return {
+        nodeId: this.nodeId,
