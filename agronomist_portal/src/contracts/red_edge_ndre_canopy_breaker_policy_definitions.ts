@@ -74,3 +74,17 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
     if (!Number.isFinite(pkt.matric_suction_kpa)) return false;
     if (!Number.isFinite(pkt.volumetric_theta_m3_m3)) return false;
     if (!Number.isFinite(pkt.canopy_minus_air_c)) return false;
+    if (!Number.isFinite(pkt.drainage_outflow_l_s)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: TdrCapacitanceProbePacket): TdrCapacitanceProbeEval {
+    this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
+      this.activeRegime = "DEGRADED_FALLBACK";
+      return {
+        nodeId: this.nodeId,
+        epochMs: pkt.epochMs,
+        posteriorEstimate: this.stateX[0],
