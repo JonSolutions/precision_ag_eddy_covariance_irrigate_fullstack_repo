@@ -127,3 +127,12 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
     this.innovationHistory.push(innov);
     if (this.innovationHistory.length > 128) this.innovationHistory.shift();
     const mDist = Math.sqrt((innov * innov) / Math.max(sCov, 1e-12));
+    this.updateRegime(mDist, pkt.redundantChannelHealthy);
+    const energy = this.computeHelmholtzEnergy(pkt);
+    const effort = this.computeControlActuation();
+    return {
+      nodeId: this.nodeId,
+      epochMs: pkt.epochMs,
+      posteriorEstimate: Number(this.stateX[0].toFixed(7)),
+      posteriorVelocity: Number(this.stateX[1].toFixed(7)),
+      innovationResidual: Number(innov.toFixed(7)),
