@@ -42,3 +42,6 @@ export interface TdrCapacitanceProbeEval {
 }
 
 export const NOMINAL_SETPOINT_A_12: number = 0.280000;
+export const NOMINAL_TOLERANCE_A_12: number = 0.006000;
+export const NOMINAL_SETPOINT_B_12: number = 0.220000;
+export const PRIMARY_LAW_COEFF_12: number = 2.85000000e-01;
