@@ -111,3 +111,6 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
     const predP3 = this.covDiag[3] * 0.98 + qNoise * 0.1;
     const measZ = pkt.matric_suction_kpa;
     const rNoise = Math.max(this.tolerance * (1 + pkt.harmonicDistortion), 1e-7);
+    const innov = measZ - predX0;
+    const sCov = predP0 + rNoise;
+    const k0 = predP0 / sCov;
