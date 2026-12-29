@@ -45,3 +45,17 @@ export const NOMINAL_SETPOINT_A_12: number = 0.280000;
 export const NOMINAL_TOLERANCE_A_12: number = 0.006000;
 export const NOMINAL_SETPOINT_B_12: number = 0.220000;
 export const PRIMARY_LAW_COEFF_12: number = 2.85000000e-01;
+export const SECONDARY_LAW_COEFF_12: number = 9.25000000e+01;
+
+export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
+  private activeRegime: TdrCapacitanceProbeOperationalRegime = "COLD_STANDBY";
