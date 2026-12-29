@@ -19,3 +19,14 @@ export interface TdrCapacitanceProbePacket {
   readonly epochMs: number;
   readonly matric_suction_kpa: number;
   readonly volumetric_theta_m3_m3: number;
+  readonly canopy_minus_air_c: number;
+  readonly drainage_outflow_l_s: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface TdrCapacitanceProbeEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
