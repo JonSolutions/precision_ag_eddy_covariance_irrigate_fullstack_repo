@@ -18,3 +18,4 @@ export interface TdrCapacitanceProbePacket {
   readonly facilityNodeId: string;
   readonly epochMs: number;
   readonly matric_suction_kpa: number;
+  readonly volumetric_theta_m3_m3: number;
