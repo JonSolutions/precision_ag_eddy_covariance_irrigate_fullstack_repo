@@ -62,3 +62,15 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
 
   constructor(nodeId: string, dtSec: number = 0.005) {
     this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 0.280000;
+    this.tolerance = 0.006000;
+    this.stateX = [0.280000, 0.0, 0.042000, 1.0];
+    this.covDiag = [0.006000, 0.003000, 0.004800, 0.01];
+  }
+
+  public validatePacket(pkt: TdrCapacitanceProbePacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.matric_suction_kpa)) return false;
+    if (!Number.isFinite(pkt.volumetric_theta_m3_m3)) return false;
+    if (!Number.isFinite(pkt.canopy_minus_air_c)) return false;
