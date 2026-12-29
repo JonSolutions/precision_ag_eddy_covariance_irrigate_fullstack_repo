@@ -69,3 +69,8 @@ export class EddySonicTowerDeterministicSimulatorM11S1 {
     this.covDiag = [0.120000, 0.060000, 0.096000, 0.01];
   }
 
+  public validatePacket(pkt: EddySonicTowerPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.latent_heat_le_wm2)) return false;
+    if (!Number.isFinite(pkt.reference_eto_mm_day)) return false;
+    if (!Number.isFinite(pkt.ndre_chlorophyll_idx)) return false;
