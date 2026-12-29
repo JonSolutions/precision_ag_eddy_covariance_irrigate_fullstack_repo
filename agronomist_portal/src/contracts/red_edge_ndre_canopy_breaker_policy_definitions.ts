@@ -59,3 +59,6 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
   private activeRegime: TdrCapacitanceProbeOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
