@@ -403,3 +403,11 @@ class SubmersibleTurbineWellCoupledEstimatorU7:
                 self.ctx.mode = ThermalTimeAccumulatorMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = ThermalTimeAccumulatorMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = ThermalTimeAccumulatorMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = ThermalTimeAccumulatorMode.OPTIMAL_TRACKING
+
