@@ -361,3 +361,5 @@ class VenturiInjectorManifoldCoupledEstimatorU15:
         g0 = f_p0 / s_var
         g1 = (0.24 * f_p1) / s_var
         post_x0 = f_x0 + g0 * innov
+        post_x1 = f_x1 + g1 * innov
+        post_p0 = max((1.0 - g0) * f_p0, 1e-12)
