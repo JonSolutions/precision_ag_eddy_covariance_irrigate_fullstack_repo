@@ -30,3 +30,5 @@ export interface TdrCapacitanceProbeEval {
   readonly nodeId: string;
   readonly epochMs: number;
   readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
+  readonly innovationResidual: number;
