@@ -49,3 +49,23 @@ export const SECONDARY_LAW_COEFF_11: number = 2.20000000e-01;
 
 export class EddySonicTowerDeterministicSimulatorM11S1 {
   private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
+  private activeRegime: EddySonicTowerOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 6.450000;
+    this.tolerance = 0.120000;
+    this.stateX = [6.450000, 0.0, 0.967500, 1.0];
+    this.covDiag = [0.120000, 0.060000, 0.096000, 0.01];
+  }
+
