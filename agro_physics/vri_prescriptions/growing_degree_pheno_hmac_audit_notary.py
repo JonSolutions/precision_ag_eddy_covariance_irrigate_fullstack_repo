@@ -754,3 +754,16 @@ class ThermalTimeAccumulatorCoordinatorServiceU7:
                 environmental_load=round(1.0 + 0.03 * abs(w), 5),
                 quorum_valid=True,
             )
+            items.append(obs)
+        return items
+
+
+def verify_growing_degree_unit_7() -> Dict[str, Any]:
+    svc = ThermalTimeAccumulatorCoordinatorServiceU7("VERIFY-CLUSTER-07")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
+
