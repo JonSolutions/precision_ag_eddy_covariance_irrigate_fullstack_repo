@@ -243,3 +243,7 @@ export class MultispectralUavSwathDeterministicSimulatorM11S2 {
     if (!Number.isFinite(pkt.cumulative_gdd_c)) return false;
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
     return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: EddySonicTowerPacket): EddySonicTowerEval {
+    this.processedFrames += 1;
