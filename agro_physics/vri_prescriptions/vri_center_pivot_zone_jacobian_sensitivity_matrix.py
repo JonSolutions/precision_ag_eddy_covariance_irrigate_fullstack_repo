@@ -487,3 +487,7 @@ class VenturiInjectorManifoldCoupledEstimatorU3:
             "reliability_score": round(reliability, 5),
             "preview": points[:5],
         }
+
+class GranierTrunkThermistorBoundaryGuardU3:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for GranierTrunkThermistor (BoundaryGuard).
