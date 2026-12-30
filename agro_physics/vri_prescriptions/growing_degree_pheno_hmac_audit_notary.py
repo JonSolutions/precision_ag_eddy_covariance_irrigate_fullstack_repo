@@ -682,3 +682,14 @@ class EddySonicTowerBoundaryGuardU7:
             "horizon": h_steps,
             "max_deviation": round(max_dev, 6),
             "excursion_steps": excursions,
+            "reliability_score": round(reliability, 5),
+            "preview": points[:5],
+        }
+
+class ThermalTimeAccumulatorCoordinatorServiceU7:
+    """
+    Coordinates ThermalTimeAccumulator under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
