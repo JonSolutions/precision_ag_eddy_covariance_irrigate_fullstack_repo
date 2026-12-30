@@ -236,3 +236,34 @@ class AnemometerDropSizerPrimarySolverU11:
             "allan_deviation": round(allan, 7),
             "peak_to_rms": round(pk / max(rms, 1e-9), 5),
         }
+
+    def compute_feedback_command(self, setpoint_override: float = -1e9) -> Dict[str, Any]:
+        sp = setpoint_override if setpoint_override > -1e8 else self.target_ref
+        err = sp - self.ctx.vector_x[0]
+        rate = self.ctx.vector_x[1]
+        int_err = sum(self.ctx.residual_log[-16:]) * 0.035
+        raw_cmd = 1.28 * self.alpha_gain * err - 0.24 * self.alpha_gain * rate + int_err
+        cap = abs(self.target_ref) * 0.42 + 10.0
+        cmd = max(-cap, min(cap, raw_cmd))
+        msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
+        sig = hmac.new(
+            HMAC_KEY_REF.encode("utf-8"),
+            msg.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
+        return {
+            "station_id": self.station_id,
+            "setpoint": round(sp, 5),
+            "error": round(err, 6),
+            "actuation": round(cmd, 6),
+            "clamped": abs(raw_cmd) > cap,
+            "mode": self.ctx.mode.value,
+            "hmac_sig": sig,
+        }
+
+    def project_horizon_envelope(self, horizon: int = 20) -> Dict[str, Any]:
+        h_steps = max(4, min(horizon, 96))
+        x_cur = self.ctx.vector_x[0]
+        max_dev = 0.0
+        excursions = 0
+        points: List[Dict[str, float]] = []
