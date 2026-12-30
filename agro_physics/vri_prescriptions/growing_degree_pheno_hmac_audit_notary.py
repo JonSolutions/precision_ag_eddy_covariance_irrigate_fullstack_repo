@@ -748,3 +748,9 @@ class ThermalTimeAccumulatorCoordinatorServiceU7:
                 crop_coeff_kc_stage=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
                 dynamic_water_level_m=round(
                     REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                latent_heat_le_wm2=round(6.450000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
