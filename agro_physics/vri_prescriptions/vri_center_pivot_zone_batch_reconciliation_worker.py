@@ -533,3 +533,5 @@ class GranierTrunkThermistorBoundaryGuardU15:
 
     def assimilate_observation(self, obs: PulseWidthNozzleBankObservation) -> Dict[str, Any]:
         ok, reasons = obs.verify_integrity()
+        if not ok:
+            self.ctx.trip_streak += 1
