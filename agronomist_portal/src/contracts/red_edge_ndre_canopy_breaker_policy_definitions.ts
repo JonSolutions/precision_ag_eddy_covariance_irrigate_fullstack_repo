@@ -191,3 +191,25 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
   }
 
   public generateSyntheticStream(steps: number = 24): TdrCapacitanceProbeEval[] {
+    const results: TdrCapacitanceProbeEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
+      const pkt: TdrCapacitanceProbePacket = {
+        packetId: `PRECISIO-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        matric_suction_kpa: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        volumetric_theta_m3_m3: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        canopy_minus_air_c: NOMINAL_SETPOINT_B_12 + Math.cos(phase) * 0.008000,
+        drainage_outflow_l_s: 4.200000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
+      results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
