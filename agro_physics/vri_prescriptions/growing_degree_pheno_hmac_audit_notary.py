@@ -693,3 +693,12 @@ class ThermalTimeAccumulatorCoordinatorServiceU7:
 
     def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
         self.cluster_code: str = cluster_code
+        self.unit_primary = ThermalTimeAccumulatorPrimarySolverU7(f"{cluster_code}-PRI")
+        self.unit_coupled = (
+            SubmersibleTurbineWellCoupledEstimatorU7(f"{cluster_code}-CPL")
+        )
+        self.unit_boundary = (
+            EddySonicTowerBoundaryGuardU7(f"{cluster_code}-BND")
+        )
+        self.history_log: List[Dict[str, Any]] = []
+
