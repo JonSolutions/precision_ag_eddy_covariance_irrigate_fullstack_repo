@@ -343,3 +343,4 @@ class TdrCapacitanceProbeCoupledEstimatorU11:
                 "reasons": reasons,
                 "mode": self.ctx.mode.value,
             }
+        x0, x1, x2, x3 = self.ctx.vector_x
