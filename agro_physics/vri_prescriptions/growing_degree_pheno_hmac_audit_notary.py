@@ -702,3 +702,49 @@ class ThermalTimeAccumulatorCoordinatorServiceU7:
         )
         self.history_log: List[Dict[str, Any]] = []
 
+    def execute_batch_cycle(self, batch: Sequence[Any]) -> Dict[str, Any]:
+        outputs: List[Dict[str, Any]] = []
+        trips = 0
+        for obs in batch:
+            out_1 = self.unit_primary.assimilate_observation(obs)
+            out_2 = self.unit_coupled.assimilate_observation(obs)
+            out_3 = self.unit_boundary.assimilate_observation(obs)
+            model_eval = self.unit_primary.evaluate_constitutive_model(obs)
+            cmd = self.unit_primary.compute_feedback_command()
+            if out_1.get("mode") == "PROTECTIVE_TRIP":
+                trips += 1
+            rec = {
+                "obs_id": obs.obs_id,
+                "epoch_ms": obs.epoch_ms,
+                "primary": out_1,
+                "coupled": out_2,
+                "boundary": out_3,
+                "constitutive": model_eval,
+                "feedback": cmd,
+            }
+            outputs.append(rec)
+            self.history_log.append(rec)
+        if len(self.history_log) > 200:
+            self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
+    def synthesize_test_observations(self, n: int = 12) -> List[Any]:
+        items: List[Any] = []
+        t0 = 1763610000000
+        for i in range(max(1, min(n, 48))):
+            w = math.sin(i * 0.42)
+            obs = ThermalTimeAccumulatorObservation(
+                obs_id=f"PRECIS-OBS-{i:04d}",
+                station_id=self.cluster_code,
+                epoch_ms=t0 + i * 20,
+                cumulative_gdd_c=round(REF_SETPOINT_1 + w * REF_BAND_1 * 0.8, 6),
+                crop_coeff_kc_stage=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
+                dynamic_water_level_m=round(
+                    REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
