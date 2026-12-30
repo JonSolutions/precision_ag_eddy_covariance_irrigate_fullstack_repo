@@ -213,3 +213,5 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
   }
 }
 
+export class InfraredRadiometerBoomDeterministicSimulatorM12S2 {
+  private readonly nodeId: string;
