@@ -45,6 +45,13 @@ class TestGrowingDegreePhenoHmacAuditNotaryEnterpriseSuite(unittest.TestCase):
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_contract_thermaltimeaccumulatormode_class_export(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        cls_obj = getattr(mod, 'ThermalTimeAccumulatorMode', None)
+        self.assertIsNotNone(cls_obj, 'Expected class ThermalTimeAccumulatorMode to be exported')
+
     def test_contract_security_hygiene(self) -> None:
         mod_path = self._module_path()
         if not mod_path.is_file():
