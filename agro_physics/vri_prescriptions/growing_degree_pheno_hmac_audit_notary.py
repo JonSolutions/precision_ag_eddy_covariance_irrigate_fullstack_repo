@@ -677,3 +677,8 @@ class EddySonicTowerBoundaryGuardU7:
                 "deviation": round(dev, 5),
             })
         reliability = max(0.0, 1.0 - excursions / float(h_steps))
+        return {
+            "station_id": self.station_id,
+            "horizon": h_steps,
+            "max_deviation": round(max_dev, 6),
+            "excursion_steps": excursions,
