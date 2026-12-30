@@ -136,3 +136,49 @@ export class TdrCapacitanceProbeDeterministicSimulatorM12S1 {
       posteriorEstimate: Number(this.stateX[0].toFixed(7)),
       posteriorVelocity: Number(this.stateX[1].toFixed(7)),
       innovationResidual: Number(innov.toFixed(7)),
+      kalmanGain: Number(k0.toFixed(7)),
+      mahalanobisDistance: Number(mDist.toFixed(7)),
+      helmholtzEnergy: Number(energy.toFixed(7)),
+      controlActuationEffort: Number(effort.toFixed(7)),
+      allanVariance: Number(this.computeAllanVariance().toFixed(8)),
+      activeRegime: this.activeRegime,
+      interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
+    };
+  }
+
+  private updateRegime(mDist: number, healthy: boolean): void {
+    if (!healthy || mDist > 6.0) {
+      this.consecutiveFaults += 1;
+      this.activeRegime =
+        this.consecutiveFaults >= 3 ? "INTERLOCK_SCRAM_LATCHED" : "HIGH_GRADIENT_DAMPING";
+    } else if (mDist > 3.0) {
+      this.consecutiveFaults = Math.max(0, this.consecutiveFaults - 1);
+      this.activeRegime = "HIGH_GRADIENT_DAMPING";
+    } else {
+      this.consecutiveFaults = 0;
+      this.activeRegime = "CLOSED_LOOP_NOMINAL";
+    }
+  }
+
+  public computeHelmholtzEnergy(pkt: TdrCapacitanceProbePacket): number {
+    const p = pkt.matric_suction_kpa;
+    const s = pkt.volumetric_theta_m3_m3;
+    const c = pkt.canopy_minus_air_c;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_12 * s * s;
+  }
+
+  public computeControlActuation(): number {
+    const err = this.setpoint - this.stateX[0];
+    const vel = this.stateX[1];
+    const tail = this.innovationHistory.slice(-16);
+    const intSum = tail.reduce((acc, v) => acc + v, 0);
+    const raw = 0.58 * err - 0.14 * vel + 0.03 * intSum;
+    const limit = Math.abs(this.setpoint) * 0.45 + 5.0;
+    return Math.max(-limit, Math.min(limit, raw));
+  }
+
+  public computeAllanVariance(): number {
+    if (this.windowHistory.length < 3) return 0;
