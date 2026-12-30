@@ -535,3 +535,5 @@ class GranierTrunkThermistorBoundaryGuardU15:
         ok, reasons = obs.verify_integrity()
         if not ok:
             self.ctx.trip_streak += 1
+            self.ctx.mode = PulseWidthNozzleBankMode.FALLBACK_DEGRADED
+            return {
