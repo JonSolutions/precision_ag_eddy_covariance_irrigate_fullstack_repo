@@ -205,3 +205,9 @@ class AnemometerDropSizerPrimarySolverU11:
                 self.ctx.mode = AnemometerDropSizerMode.PROTECTIVE_TRIP
             else:
                 self.ctx.mode = AnemometerDropSizerMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = AnemometerDropSizerMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
