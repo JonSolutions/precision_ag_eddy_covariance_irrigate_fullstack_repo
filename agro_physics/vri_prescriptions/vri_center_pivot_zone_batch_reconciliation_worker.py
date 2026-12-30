@@ -453,3 +453,8 @@ class VenturiInjectorManifoldCoupledEstimatorU15:
             "station_id": self.station_id,
             "setpoint": round(sp, 5),
             "error": round(err, 6),
+            "actuation": round(cmd, 6),
+            "clamped": abs(raw_cmd) > cap,
+            "mode": self.ctx.mode.value,
+            "hmac_sig": sig,
+        }
