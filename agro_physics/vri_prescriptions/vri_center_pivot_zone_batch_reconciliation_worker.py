@@ -472,3 +472,42 @@ class VenturiInjectorManifoldCoupledEstimatorU15:
             dev = abs(pred_v - self.target_ref)
             max_dev = max(max_dev, dev)
             if dev > self.band_tol * 2.4:
+                excursions += 1
+            points.append({
+                "step": float(step_i),
+                "projected": round(pred_v, 5),
+                "deviation": round(dev, 5),
+            })
+        reliability = max(0.0, 1.0 - excursions / float(h_steps))
+        return {
+            "station_id": self.station_id,
+            "horizon": h_steps,
+            "max_deviation": round(max_dev, 6),
+            "excursion_steps": excursions,
+            "reliability_score": round(reliability, 5),
+            "preview": points[:5],
+        }
+
+class GranierTrunkThermistorBoundaryGuardU15:
+    """
+    PENMAN_MONTEITH_VAN_GENUCHTEN implementation for GranierTrunkThermistor (BoundaryGuard).
+    Governing Equation: IdsoJacksonCWSIIndex
+    """
+
+    def __init__(self, station_id: str, step_dt: float = 0.010, alpha_gain: float = 0.48) -> None:
+        self.station_id: str = station_id
+        self.step_dt: float = max(step_dt, 1e-5)
+        self.alpha_gain: float = max(0.01, min(alpha_gain, 0.99))
+        self.target_ref: float = 245.000000
+        self.band_tol: float = 4.200000
+        self.ctx = PulseWidthNozzleBankEstimatorContext(
+            epoch_ms=int(time.time() * 1000),
+            vector_x=[245.000000, 0.0, 29.400000, 1.0],
+            variance_p=[4.200000, 2.100000, 3.360000, 0.02],
+        )
+        self._series_buf: List[float] = []
+        self._zscore_buf: List[float] = []
+        self._step_seq: int = 0
+
+    def evaluate_constitutive_model(self, obs: PulseWidthNozzleBankObservation) -> Dict[str, float]:
+        u_pri = float(obs.application_depth_mm)
