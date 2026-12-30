@@ -189,3 +189,38 @@ export class EddySonicTowerDeterministicSimulatorM11S1 {
     }
     return acc / (2 * (this.windowHistory.length - 1));
   }
+
+  public generateSyntheticStream(steps: number = 24): EddySonicTowerEval[] {
+    const results: EddySonicTowerEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
+      const pkt: EddySonicTowerPacket = {
+        packetId: `PRECISIO-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        latent_heat_le_wm2: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        reference_eto_mm_day: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        ndre_chlorophyll_idx: NOMINAL_SETPOINT_B_11 + Math.cos(phase) * 0.050000,
+        cumulative_gdd_c: 1.150000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
+      results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
+export class MultispectralUavSwathDeterministicSimulatorM11S2 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
