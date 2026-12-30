@@ -511,3 +511,7 @@ class GranierTrunkThermistorBoundaryGuardU15:
 
     def evaluate_constitutive_model(self, obs: PulseWidthNozzleBankObservation) -> Dict[str, float]:
         u_pri = float(obs.application_depth_mm)
+        u_sec = float(obs.christiansen_cu_pct)
+        u_cpl = float(obs.electrical_cond_ds_m)
+        scaled_p = (u_pri - self.target_ref) / max(self.band_tol, 1e-9)
+        scaled_s = u_sec / max(abs(self.target_ref * 0.2 + 1.0), 1e-9)
