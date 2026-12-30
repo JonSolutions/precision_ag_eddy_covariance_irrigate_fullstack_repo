@@ -233,3 +233,9 @@ export class MultispectralUavSwathDeterministicSimulatorM11S2 {
     this.tolerance = 0.050000;
     this.stateX = [3.850000, 0.0, 0.577500, 1.0];
     this.covDiag = [0.050000, 0.025000, 0.040000, 0.01];
+  }
+
+  public validatePacket(pkt: EddySonicTowerPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.latent_heat_le_wm2)) return false;
+    if (!Number.isFinite(pkt.reference_eto_mm_day)) return false;
