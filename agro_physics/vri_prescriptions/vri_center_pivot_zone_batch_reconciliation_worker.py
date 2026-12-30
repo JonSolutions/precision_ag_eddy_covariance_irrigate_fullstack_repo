@@ -537,3 +537,7 @@ class GranierTrunkThermistorBoundaryGuardU15:
             self.ctx.trip_streak += 1
             self.ctx.mode = PulseWidthNozzleBankMode.FALLBACK_DEGRADED
             return {
+                "status": "INVALID_OBSERVATION",
+                "reasons": reasons,
+                "mode": self.ctx.mode.value,
+            }
