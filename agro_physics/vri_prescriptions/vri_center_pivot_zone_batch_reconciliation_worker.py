@@ -444,3 +444,12 @@ class VenturiInjectorManifoldCoupledEstimatorU15:
         cap = abs(self.target_ref) * 0.42 + 10.0
         cmd = max(-cap, min(cap, raw_cmd))
         msg = f"{self.station_id}:{self.ctx.epoch_ms}:{cmd:.5f}"
+        sig = hmac.new(
+            HMAC_KEY_REF.encode("utf-8"),
+            msg.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()[:24]
+        return {
+            "station_id": self.station_id,
+            "setpoint": round(sp, 5),
+            "error": round(err, 6),
