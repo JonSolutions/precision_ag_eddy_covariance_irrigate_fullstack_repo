@@ -288,3 +288,4 @@ export class InfraredRadiometerBoomDeterministicSimulatorM12S2 {
       predP2,
       predP3,
     ];
+    this.windowHistory.push(measZ);
