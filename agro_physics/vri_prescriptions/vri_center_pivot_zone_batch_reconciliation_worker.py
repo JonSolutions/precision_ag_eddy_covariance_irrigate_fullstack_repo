@@ -663,3 +663,8 @@ class GranierTrunkThermistorBoundaryGuardU15:
         max_dev = 0.0
         excursions = 0
         points: List[Dict[str, float]] = []
+        for step_i in range(1, h_steps + 1):
+            ang = step_i * 0.36 + 18
+            osc = math.sin(ang) * self.band_tol * 1.35 + 0.3 * math.cos(ang * 2.1) * self.band_tol
+            pred_v = x_cur + osc
+            dev = abs(pred_v - self.target_ref)
