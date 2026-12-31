@@ -71,3 +71,7 @@ export class VenturiInjectorManifoldDeterministicSimulatorM16S1 {
 
   public validatePacket(pkt: VenturiInjectorManifoldPacket): boolean {
     if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.electrical_cond_ds_m)) return false;
+    if (!Number.isFinite(pkt.nitrate_ppm_n)) return false;
+    if (!Number.isFinite(pkt.transpiration_l_tree_d)) return false;
+    if (!Number.isFinite(pkt.sar_sodium_adsorption)) return false;

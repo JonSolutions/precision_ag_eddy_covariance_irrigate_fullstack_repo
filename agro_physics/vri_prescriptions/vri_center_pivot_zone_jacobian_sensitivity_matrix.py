@@ -599,3 +599,12 @@ class GranierTrunkThermistorBoundaryGuardU3:
             self.ctx.trip_streak += 1
             if self.ctx.trip_streak >= 3:
                 self.ctx.mode = PulseWidthNozzleBankMode.PROTECTIVE_TRIP
+            else:
+                self.ctx.mode = PulseWidthNozzleBankMode.TRANSIENT_SUPPRESSION
+        elif z_score > 2.9:
+            prev_s = self.ctx.trip_streak
+            self.ctx.trip_streak = max(0, prev_s - 1)
+            self.ctx.mode = PulseWidthNozzleBankMode.TRANSIENT_SUPPRESSION
+        else:
+            self.ctx.trip_streak = 0
+            self.ctx.mode = PulseWidthNozzleBankMode.OPTIMAL_TRACKING
