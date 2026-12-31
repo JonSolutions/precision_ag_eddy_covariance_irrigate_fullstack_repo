@@ -286,3 +286,10 @@ export class MultispectralUavSwathDeterministicSimulatorM11S2 {
       Math.max((1 - k0) * predP0, 1e-12),
       Math.max((1 - 0.25 * k1) * predP1, 1e-12),
       predP2,
+      predP3,
+    ];
+    this.windowHistory.push(measZ);
+    if (this.windowHistory.length > 128) this.windowHistory.shift();
+    this.innovationHistory.push(innov);
+    if (this.innovationHistory.length > 128) this.innovationHistory.shift();
+    const mDist = Math.sqrt((innov * innov) / Math.max(sCov, 1e-12));
