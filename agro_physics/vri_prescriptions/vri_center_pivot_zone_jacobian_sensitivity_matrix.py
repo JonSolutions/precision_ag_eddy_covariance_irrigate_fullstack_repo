@@ -722,3 +722,4 @@ class PulseWidthNozzleBankCoordinatorServiceU3:
                 "constitutive": model_eval,
                 "feedback": cmd,
             }
+            outputs.append(rec)
