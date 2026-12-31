@@ -723,3 +723,15 @@ class PulseWidthNozzleBankCoordinatorServiceU3:
                 "feedback": cmd,
             }
             outputs.append(rec)
+            self.history_log.append(rec)
+        if len(self.history_log) > 200:
+            self.history_log = self.history_log[-200:]
+        return {
+            "cluster_code": self.cluster_code,
+            "count": len(outputs),
+            "trips": trips,
+            "diagnostics": self.unit_primary.compute_statistical_diagnostics(),
+            "projection": self.unit_primary.project_horizon_envelope(16),
+            "latest": outputs[-1] if outputs else None,
+        }
+
