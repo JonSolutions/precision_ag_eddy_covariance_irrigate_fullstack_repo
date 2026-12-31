@@ -688,3 +688,8 @@ class GranierTrunkThermistorBoundaryGuardU15:
 
 class PulseWidthNozzleBankCoordinatorServiceU15:
     """
+    Coordinates PulseWidthNozzleBank under SPATIAL_HYDROLOGY_DAG.
+    """
+
+    def __init__(self, cluster_code: str = "CLUSTER-01") -> None:
+        self.cluster_code: str = cluster_code
