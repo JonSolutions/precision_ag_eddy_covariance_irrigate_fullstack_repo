@@ -748,3 +748,21 @@ class PulseWidthNozzleBankCoordinatorServiceU3:
                 christiansen_cu_pct=round(abs(REF_SETPOINT_1) * 0.18 + 1.0 + 0.04 * w, 6),
                 electrical_cond_ds_m=round(
                     REF_SETPOINT_2 + math.cos(i * 0.33) * REF_BAND_2, 6
+                ),
+                transpiration_l_tree_d=round(245.000000 * (1.0 + 0.002 * w), 6),
+                perturbation_index=round(0.02 + 0.01 * abs(w), 5),
+                environmental_load=round(1.0 + 0.03 * abs(w), 5),
+                quorum_valid=True,
+            )
+            items.append(obs)
+        return items
+
+
+def verify_vri_center_piv_unit_3() -> Dict[str, Any]:
+    svc = PulseWidthNozzleBankCoordinatorServiceU3("VERIFY-CLUSTER-03")
+    batch = svc.synthesize_test_observations(14)
+    res = svc.execute_batch_cycle(batch)
+    return {
+        "verified": res["count"] == 14,
+        "summary": res,
+    }
