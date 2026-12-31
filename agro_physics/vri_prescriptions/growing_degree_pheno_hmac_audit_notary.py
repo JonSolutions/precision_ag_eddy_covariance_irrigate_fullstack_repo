@@ -891,3 +891,4 @@ def compute_sap_flow_heat_pulse_harmonic_jacobian_p8(
         "jacobian_trace": round(jac_trace, 8),
         "eigen_stability_margin": round(eigen_margin, 8),
     }
+
