@@ -903,3 +903,7 @@ def compute_aquifer_well_drawdown_harmonic_jacobian_p9(
     return {
         "normalized_residual": round(norm, 8),
         "sech2_sensitivity": round(sech2, 8),
+        "jacobian_trace": round(jac_trace, 8),
+        "eigen_stability_margin": round(eigen_margin, 8),
+    }
+
