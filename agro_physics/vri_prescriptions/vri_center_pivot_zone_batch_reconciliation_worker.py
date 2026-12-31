@@ -714,3 +714,11 @@ class PulseWidthNozzleBankCoordinatorServiceU15:
             if out_1.get("mode") == "PROTECTIVE_TRIP":
                 trips += 1
             rec = {
+                "obs_id": obs.obs_id,
+                "epoch_ms": obs.epoch_ms,
+                "primary": out_1,
+                "coupled": out_2,
+                "boundary": out_3,
+                "constitutive": model_eval,
+                "feedback": cmd,
+            }
