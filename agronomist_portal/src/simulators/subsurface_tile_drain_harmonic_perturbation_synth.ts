@@ -44,3 +44,9 @@ export interface MultispectralUavSwathEval {
 export const NOMINAL_SETPOINT_A_14: number = 3.850000;
 export const NOMINAL_TOLERANCE_A_14: number = 0.050000;
 export const NOMINAL_SETPOINT_B_14: number = 1.150000;
+export const PRIMARY_LAW_COEFF_14: number = 9.25000000e+01;
+export const SECONDARY_LAW_COEFF_14: number = 2.85000000e-01;
+
+export class MultispectralUavSwathDeterministicSimulatorM14S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
