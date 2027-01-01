@@ -35,3 +35,8 @@ export interface MultispectralUavSwathEval {
   readonly kalmanGain: number;
   readonly mahalanobisDistance: number;
   readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: MultispectralUavSwathOperationalRegime;
+  readonly interlockTripped: boolean;
+}
