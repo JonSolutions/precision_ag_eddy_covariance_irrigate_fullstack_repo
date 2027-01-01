@@ -9,3 +9,13 @@ export type MultispectralUavSwathOperationalRegime =
   | "COLD_STANDBY"
   | "PRE_START_CHECK"
   | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface MultispectralUavSwathPacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly ndre_chlorophyll_idx: number;
+  readonly leaf_area_index_lai: number;
