@@ -17,3 +17,15 @@ export interface PulseWidthNozzleBankPacket {
   readonly packetId: string;
   readonly facilityNodeId: string;
   readonly epochMs: number;
+  readonly application_depth_mm: number;
+  readonly christiansen_cu_pct: number;
+  readonly electrical_cond_ds_m: number;
+  readonly transpiration_l_tree_d: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface PulseWidthNozzleBankEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
