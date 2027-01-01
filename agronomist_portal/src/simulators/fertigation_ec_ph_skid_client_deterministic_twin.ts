@@ -76,3 +76,8 @@ export class PulseWidthNozzleBankDeterministicSimulatorM13S1 {
     if (!Number.isFinite(pkt.electrical_cond_ds_m)) return false;
     if (!Number.isFinite(pkt.transpiration_l_tree_d)) return false;
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: PulseWidthNozzleBankPacket): PulseWidthNozzleBankEval {
+    this.processedFrames += 1;
