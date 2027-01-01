@@ -7,3 +7,13 @@
 
 export type PulseWidthNozzleBankOperationalRegime =
   | "COLD_STANDBY"
+  | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface PulseWidthNozzleBankPacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
