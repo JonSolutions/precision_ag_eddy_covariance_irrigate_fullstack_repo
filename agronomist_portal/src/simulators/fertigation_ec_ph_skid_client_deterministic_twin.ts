@@ -60,3 +60,19 @@ export class PulseWidthNozzleBankDeterministicSimulatorM13S1 {
   private processedFrames: number = 0;
   private activeRegime: PulseWidthNozzleBankOperationalRegime = "COLD_STANDBY";
 
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 92.500000;
+    this.tolerance = 0.450000;
+    this.stateX = [92.500000, 0.0, 13.875000, 1.0];
+    this.covDiag = [0.450000, 0.225000, 0.360000, 0.01];
+  }
+
+  public validatePacket(pkt: PulseWidthNozzleBankPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.application_depth_mm)) return false;
+    if (!Number.isFinite(pkt.christiansen_cu_pct)) return false;
+    if (!Number.isFinite(pkt.electrical_cond_ds_m)) return false;
+    if (!Number.isFinite(pkt.transpiration_l_tree_d)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
