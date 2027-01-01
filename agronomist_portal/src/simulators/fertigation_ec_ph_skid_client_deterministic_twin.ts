@@ -81,3 +81,6 @@ export class PulseWidthNozzleBankDeterministicSimulatorM13S1 {
 
   public stepFilter(pkt: PulseWidthNozzleBankPacket): PulseWidthNozzleBankEval {
     this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
+      this.activeRegime = "DEGRADED_FALLBACK";
