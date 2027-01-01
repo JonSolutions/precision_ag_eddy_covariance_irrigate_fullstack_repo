@@ -1,0 +1,6 @@
+/**
+ * Domain: Eddy-Covariance Evapotranspiration Flux, Richards Soil Matric Solver & V
+ * Module: frontend/red_edge_ndre_canopy_harmonic_perturbation_synth_14
+ * Standard: FAO-56-ASABE-S626-ISO11783-2026
+ * Governing Law: ChristiansenUniformityCoeff (coeff=9.2500e+01)
+ */
