@@ -767,3 +767,10 @@ def verify_vri_center_piv_unit_3() -> Dict[str, Any]:
         "summary": res,
     }
 
+
+if __name__ == "__main__":
+    out = verify_vri_center_piv_unit_3()
+    LOG.info("Verification complete: %s", out["verified"])
+
+def compute_richards_matric_head_harmonic_jacobian_p1(
+    state_val: float, ref_val: float, stress_factor: float

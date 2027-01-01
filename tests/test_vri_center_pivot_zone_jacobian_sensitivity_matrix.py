@@ -45,6 +45,16 @@ class TestVriCenterPivotZoneJacobianSensitivityMatrixEnterpriseSuite(unittest.Te
                 compile(src, str(mod_path), 'exec')
                 self.assertIsInstance(tree, ast.Module)
 
+    def test_contract_verify_vri_center_piv_unit_3_contract_and_guards(self) -> None:
+        mod = self._load_target_module()
+        if mod is None:
+            self.skipTest('Target module not yet written to disk')
+        result = mod.verify_vri_center_piv_unit_3()
+        self.assertIsNotNone(result, 'Expected structured return payload, got None')
+        self.assertIsInstance(result, dict)
+        self.assertIn('verified', result)
+        self.assertIn('summary', result)
+
     def test_contract_pulsewidthnozzlebankmode_class_export(self) -> None:
         mod = self._load_target_module()
         if mod is None:
