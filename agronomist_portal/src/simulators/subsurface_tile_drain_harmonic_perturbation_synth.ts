@@ -19,3 +19,19 @@ export interface MultispectralUavSwathPacket {
   readonly epochMs: number;
   readonly ndre_chlorophyll_idx: number;
   readonly leaf_area_index_lai: number;
+  readonly cumulative_gdd_c: number;
+  readonly dynamic_water_level_m: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface MultispectralUavSwathEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
+  readonly innovationResidual: number;
+  readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
