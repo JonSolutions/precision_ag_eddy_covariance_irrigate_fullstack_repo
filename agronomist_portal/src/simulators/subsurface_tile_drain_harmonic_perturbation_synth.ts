@@ -4,3 +4,8 @@
  * Standard: FAO-56-ASABE-S626-ISO11783-2026
  * Governing Law: ChristiansenUniformityCoeff (coeff=9.2500e+01)
  */
+
+export type MultispectralUavSwathOperationalRegime =
+  | "COLD_STANDBY"
+  | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
