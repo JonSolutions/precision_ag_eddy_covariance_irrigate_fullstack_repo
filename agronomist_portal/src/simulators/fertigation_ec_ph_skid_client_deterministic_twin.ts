@@ -33,3 +33,14 @@ export interface PulseWidthNozzleBankEval {
   readonly posteriorVelocity: number;
   readonly innovationResidual: number;
   readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: PulseWidthNozzleBankOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_13: number = 92.500000;
+export const NOMINAL_TOLERANCE_A_13: number = 0.450000;
+export const NOMINAL_SETPOINT_B_13: number = 1.850000;
