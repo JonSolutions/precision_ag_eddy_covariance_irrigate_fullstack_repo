@@ -40,3 +40,7 @@ export interface MultispectralUavSwathEval {
   readonly activeRegime: MultispectralUavSwathOperationalRegime;
   readonly interlockTripped: boolean;
 }
+
+export const NOMINAL_SETPOINT_A_14: number = 3.850000;
+export const NOMINAL_TOLERANCE_A_14: number = 0.050000;
+export const NOMINAL_SETPOINT_B_14: number = 1.150000;

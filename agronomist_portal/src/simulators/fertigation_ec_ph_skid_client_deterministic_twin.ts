@@ -44,3 +44,19 @@ export interface PulseWidthNozzleBankEval {
 export const NOMINAL_SETPOINT_A_13: number = 92.500000;
 export const NOMINAL_TOLERANCE_A_13: number = 0.450000;
 export const NOMINAL_SETPOINT_B_13: number = 1.850000;
+export const PRIMARY_LAW_COEFF_13: number = 2.20000000e-01;
+export const SECONDARY_LAW_COEFF_13: number = 6.45000000e+00;
+
+export class PulseWidthNozzleBankDeterministicSimulatorM13S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
+  private activeRegime: PulseWidthNozzleBankOperationalRegime = "COLD_STANDBY";
+
